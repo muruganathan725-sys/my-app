@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#050507">
+<title>👑⚡ Energy • Royal Gold Super App (Home · E+ · E++)</title>
+<style>
+:root{
+ --bg:#050507;--surface:#0e1016;--surface2:#161923;--line:rgba(245,189,38,.34);
+ --gold:#f5bd26;--gold2:#fff0a8;--goldDark:#b87b12;--accent:#ff3b5c;--blue:#3797f0;
+ --text:#fbfaf5;--muted:#b3ab96;--rad:18px;
+ --userColor:#e4434a;--diceBg:#ffffff;--dicePip:#1b1d24;
+ --royalGoldGrad:linear-gradient(135deg,#fff2b2 0%,#f5bd26 48%,#b67810 100%);
+ --igGrad:linear-gradient(135deg,#fff0a8 0%,#f5bd26 45%,#d97706 78%,#92400e 100%);
+ --goldBorder:1px solid rgba(245,189,38,.42);
+ --goldGlow:0 10px 30px rgba(0,0,0,.75),0 0 22px rgba(245,189,38,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+ margin:0;padding:0;min-height:100%;color:var(--text);
+ font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;overflow-x:hidden;
+ background-color:var(--bg);
+ background-image:
+  linear-gradient(135deg,rgba(245,189,38,.12) 0%,transparent 22%,transparent 78%,rgba(245,189,38,.12) 100%),
+  radial-gradient(circle at 50% 0%,rgba(245,189,38,.18),transparent 52%),
+  radial-gradient(circle at 12px 12px,rgba(245,189,38,.07) 1.5px,transparent 1.6px),
+  radial-gradient(circle at 0 0,rgba(245,189,38,.05) 1.5px,transparent 1.6px);
+ background-size:100% 100%,100% 100%,24px 24px,24px 24px;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+.screen{display:none;min-height:100dvh;width:100%}
+.screen.active{display:flex;flex-direction:column}
+
+/* Royal Emblem Container */
+.royal-emblem-slot{display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.royal-emblem-slot svg{display:block;filter:drop-shadow(0 6px 16px rgba(245,189,38,.35))}
+.royal-badge-tag{
+ position:absolute;right:-4px;bottom:-3px;
+ background:var(--royalGoldGrad);color:#1a1102;
+ font-weight:950;font-size:10px;padding:2px 6px;border-radius:99px;
+ border:1.5px solid #050507;box-shadow:0 3px 10px #000c;letter-spacing:-.2px
+}
+
+/* =========================================================
+   1. ROYAL GOLD INSTAGRAM-STYLE LOGIN PAGE
+   ========================================================= */
+#screen-login{
+ background:
+  linear-gradient(135deg,rgba(245,189,38,.16) 0%,transparent 24%,transparent 76%,rgba(245,189,38,.16) 100%),
+  radial-gradient(circle at 50% 8%,rgba(245,189,38,.24) 0%,#090a0f 55%,#040406 100%);
+ align-items:center;justify-content:center;padding:22px 16px;
+}
+.ig-login-wrap{width:min(400px,100%);display:flex;flex-direction:column;gap:12px}
+.ig-card{
+ background:linear-gradient(180deg,rgba(22,25,35,.96),rgba(11,13,18,.98));
+ border:var(--goldBorder);border-radius:20px;padding:24px 24px 20px;
+ box-shadow:var(--goldGlow),inset 0 1px 0 rgba(255,240,168,.22);
+}
+.ig-logo-hero{display:flex;justify-content:center;margin:0 auto 6px}
+.ig-script-title{
+ text-align:center;font-size:31px;font-weight:950;letter-spacing:1.5px;margin:2px 0 4px;
+ background:linear-gradient(180deg,#fff7cc 0%,#f5bd26 52%,#b67810 100%);
+ -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 2px 10px rgba(245,189,38,.28));
+}
+.ig-subtitle{text-align:center;color:var(--muted);font-size:12.5px;margin:0 0 16px}
+
+/* Login Method Switcher Tabs */
+.ig-auth-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:14px}
+.ig-auth-tab{padding:9px 4px;font-size:12.5px;font-weight:800;color:var(--muted);border-bottom:2px solid transparent;transition:all .15s}
+.ig-auth-tab.active{color:var(--gold2);border-bottom-color:var(--gold)}
+
+.ig-input-group{position:relative;margin-bottom:9px}
+.ig-input{width:100%;background:#08090d;border:1px solid rgba(245,189,38,.28);border-radius:10px;padding:11px 12px;font-size:13px;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s}
+.ig-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,189,38,.14)}
+.ig-show-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:800;color:var(--gold2);padding:4px 6px}
+.ig-phone-row{display:flex;gap:7px;margin-bottom:9px}
+.ig-cc{width:76px;background:#08090d;border:1px solid rgba(245,189,38,.28);border-radius:10px;padding:11px 8px;font-size:13px;font-weight:700;text-align:center;color:var(--gold2)}
+
+.ig-primary-btn{
+ width:100%;background:var(--royalGoldGrad);color:#1a1102;font-weight:950;
+ font-size:13.5px;padding:11px 14px;border-radius:10px;margin-top:4px;
+ box-shadow:0 6px 18px rgba(245,189,38,.28);transition:transform .12s,opacity .15s;
+}
+.ig-primary-btn:active{transform:scale(.98)}
+.ig-or-row{display:flex;align-items:center;gap:14px;margin:15px 0;color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:1.2px}
+.ig-or-row::before,.ig-or-row::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(245,189,38,.45),transparent)}
+
+.ig-oauth-btn{width:100%;background:#12141c;border:1px solid rgba(245,189,38,.35);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:9px;transition:background .15s}
+.ig-oauth-btn:hover{background:#1b1f2c}
+.ig-guest-btn{width:100%;background:linear-gradient(135deg,#1d202b,#11131a);color:var(--gold2);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:7px}
+.ig-forgot-link{display:block;text-align:center;margin-top:13px;font-size:12px;color:var(--gold2);font-weight:700}
+.ig-footer-meta{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margin-top:4px}
+
+/* =========================================================
+   2. ROYAL GOLD INSTAGRAM-STYLE HOME PAGE (WITH E+ & E++ ICONS)
+   ========================================================= */
+#screen-home{
+ max-width:540px;margin:0 auto;
+ border-left:var(--goldBorder);border-right:var(--goldBorder);
+ background:transparent;padding-bottom:74px;
+}
+.ig-top-nav{
+ position:sticky;top:0;z-index:25;
+ background:rgba(7,8,11,.92);backdrop-filter:blur(16px);
+ border-bottom:var(--goldBorder);padding:9px 12px;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.ig-wordmark{font-size:19px;font-weight:950;letter-spacing:.4px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.ig-wordmark span{background:var(--royalGoldGrad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ig-top-icons{display:flex;align-items:center;gap:7px}
+
+/* E+ and E++ Dedicated App Icons (Header + Home Dock) */
+.app-launch-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:12px;font-weight:950;font-size:12px;letter-spacing:-.2px;box-shadow:0 4px 14px rgba(0,0,0,.55);transition:transform .14s}
+.app-launch-pill:active{transform:scale(.94)}
+.app-launch-pill.eplus{background:linear-gradient(135deg,#241c0c,#12141c);color:var(--gold2);border:1px solid var(--gold)}
+.app-launch-pill.eplusplus{background:var(--royalGoldGrad);color:#1a1102;border:1px solid #fff3b0}
+
+.ig-icon-btn{width:35px;height:35px;border-radius:50%;background:var(--surface2);border:1px solid rgba(245,189,38,.36);display:grid;place-items:center;font-size:16px;position:relative;color:var(--gold2)}
+.badge-dot{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--accent);color:#fff;font-size:10px;font-weight:900;display:grid;place-items:center;border:1.5px solid #050507}
+
+/* Dual App Launcher Cards on Instagram Home Page */
+.launcher-dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 6px}
+.launcher-card{
+ background:linear-gradient(160deg,#151822,#0b0c11);
+ border:var(--goldBorder);border-radius:16px;padding:11px;
+ display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;
+ box-shadow:var(--goldGlow);transition:transform .14s,border-color .14s;
+}
+.launcher-card:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.launcher-title{font-weight:900;font-size:13px;display:block;color:var(--gold2)}
+.launcher-sub{font-size:10.5px;color:var(--muted);display:block;margin-top:2px;line-height:1.25}
+
+/* Stories Bar */
+.stories-wrap{display:flex;gap:12px;overflow-x:auto;padding:10px 12px;border-bottom:var(--goldBorder);background:rgba(10,11,16,.82);scrollbar-width:none}
+.stories-wrap::-webkit-scrollbar{display:none}
+.story-item{min-width:68px;max-width:72px;text-align:center;cursor:pointer;flex-shrink:0}
+.story-ring{width:62px;height:62px;border-radius:50%;padding:2.5px;margin:0 auto 5px;background:var(--royalGoldGrad);position:relative;box-shadow:0 4px 12px rgba(245,189,38,.22)}
+.story-ring.mine{background:linear-gradient(135deg,#fff2b2,#f5bd26,#d97706)}
+.story-ring.seen{background:rgba(245,189,38,.25);box-shadow:none}
+.story-inner{width:100%;height:100%;border-radius:50%;background:var(--surface2);border:2.5px solid var(--bg);display:grid;place-items:center;font-size:23px;overflow:hidden}
+.story-inner img{width:100%;height:100%;object-fit:cover}
+.story-plus{position:absolute;right:-1px;bottom:-1px;width:20px;height:20px;border-radius:50%;background:var(--royalGoldGrad);color:#1a1102;font-weight:950;font-size:14px;display:grid;place-items:center;border:2px solid var(--bg)}
+.story-name{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Instagram Home Feed Posts */
+.ig-post{border-bottom:var(--goldBorder);background:rgba(11,12,17,.88)}
+.ig-post-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+.ig-post-user{display:flex;align-items:center;gap:9px}
+.ig-post-av{width:36px;height:36px;border-radius:50%;background:var(--royalGoldGrad);padding:2px;display:grid;place-items:center}
+.ig-post-av span{width:100%;height:100%;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:16px}
+.ig-post-media{position:relative;min-height:280px;max-height:460px;background:#050609;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none}
+.ig-post-media img,.ig-post-media video{width:100%;max-height:460px;object-fit:cover;display:block}
+.ig-post-poster{width:100%;min-height:290px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.ig-post-actions{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 6px}
+.ig-act-group{display:flex;align-items:center;gap:14px}
+.ig-act-btn{font-size:21px;display:inline-flex;align-items:center;gap:4px;transition:transform .12s}
+.ig-act-btn:active{transform:scale(.85)}
+.ig-post-body{padding:0 12px 14px;font-size:13.5px;line-height:1.45}
+
+/* Bottom Instagram Tab Bar */
+.ig-bottom-bar{
+ position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);z-index:25;
+ background:rgba(9,10,14,.95);backdrop-filter:blur(14px);
+ border-top:var(--goldBorder);display:flex;align-items:center;justify-content:space-around;
+ padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+}
+.ig-nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:10px;font-weight:800}
+.ig-nav-tab span{font-size:19px}
+.ig-nav-tab.active{color:var(--gold2)}
+
+/* =========================================================
+   3. E+ APP VIEW (energy_reels_chat_instagram_style_reels_dm_calls)
+   ========================================================= */
+#screen-eplus{height:100dvh;max-width:520px;margin:0 auto;background:var(--bg);border-left:var(--goldBorder);border-right:var(--goldBorder);position:relative;overflow:hidden}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:rgba(7,8,11,.92);backdrop-filter:blur(14px);border-bottom:var(--goldBorder);z-index:20;flex-shrink:0}
+.brand{font-weight:950;font-size:16px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.brand span{color:var(--gold2)}
+.top-actions{display:flex;align-items:center;gap:6px}
+.pill-btn{background:var(--surface2);border:1px solid rgba(245,189,38,.36);border-radius:99px;padding:6px 10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:4px;color:var(--gold2)}
+.icon-circle{width:34px;height:34px;border-radius:50%;background:var(--surface2);border:1px solid rgba(245,189,38,.36);display:grid;place-items:center;font-size:16px;position:relative;color:var(--gold2)}
+.view-area{flex:1;position:relative;overflow:hidden}
+.tab-view{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
+.tab-view.active{display:flex}
+
+.reels-scroller{flex:1;overflow-y:scroll;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none;background:#000}
+.reels-scroller::-webkit-scrollbar{display:none}
+.reel-slide{height:100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;background:#050608}
+.reel-media{width:100%;height:100%;object-fit:cover;display:block}
+.reel-canvas-bg{position:absolute;inset:0;width:100%;height:100%}
+.reel-gradient-mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 26%,transparent 52%,rgba(0,0,0,.9) 100%);pointer-events:none}
+.reel-top-hud{position:absolute;top:12px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;z-index:6}
+.reel-tag-pill{background:rgba(10,11,16,.75);backdrop-filter:blur(10px);border:1px solid rgba(245,189,38,.45);padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--gold2)}
+.sound-toggle{width:34px;height:34px;border-radius:50%;background:rgba(10,11,16,.75);backdrop-filter:blur(10px);border:1px solid rgba(245,189,38,.45);display:grid;place-items:center;font-size:15px}
+.big-heart{position:absolute;font-size:88px;color:#ff2d55;pointer-events:none;opacity:0;transform:scale(.3);z-index:9;filter:drop-shadow(0 10px 24px rgba(0,0,0,.7))}
+.big-heart.burst{animation:instaHeart .78s cubic-bezier(.17,.89,.32,1.28) forwards}
+@keyframes instaHeart{
+ 0%{opacity:0;transform:scale(.25) rotate(-12deg)}
+ 28%{opacity:1;transform:scale(1.22) rotate(4deg)}
+ 55%{opacity:1;transform:scale(.95) rotate(0deg)}
+ 100%{opacity:0;transform:scale(1.4) translateY(-18px)}
+}
+.reel-bottom-hud{position:absolute;left:14px;right:12px;bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;z-index:6}
+.reel-meta{flex:1;min-width:0}
+.reel-author-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.reel-av{width:36px;height:36px;border-radius:50%;background:var(--royalGoldGrad);color:#1a1102;display:grid;place-items:center;font-size:18px;border:1.5px solid #fff2b2;flex-shrink:0}
+.follow-btn{padding:4px 11px;border-radius:8px;border:1px solid var(--gold);font-size:12px;font-weight:800;background:rgba(0,0,0,.45);color:var(--gold2)}
+.follow-btn.following{background:rgba(245,189,38,.2);border-color:transparent;color:var(--gold2)}
+.reel-caption{font-size:13.5px;line-height:1.4;margin-bottom:8px;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+.song-ticker{display:inline-flex;align-items:center;gap:7px;background:rgba(10,11,16,.75);backdrop-filter:blur(8px);border:1px solid rgba(245,189,38,.38);border-radius:99px;padding:5px 11px;max-width:100%;overflow:hidden}
+.song-marquee{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:700;color:var(--gold2)}
+.reel-actions{display:flex;flex-direction:column;align-items:center;gap:13px;flex-shrink:0}
+.rail-item{display:flex;flex-direction:column;align-items:center;gap:3px}
+.rail-btn{width:44px;height:44px;border-radius:50%;background:rgba(10,11,16,.7);backdrop-filter:blur(8px);border:1px solid rgba(245,189,38,.35);display:grid;place-items:center;font-size:21px}
+.rail-btn.liked{color:#ff2d55;border-color:rgba(255,45,85,.65);background:rgba(255,45,85,.2)}
+.rail-btn.saved{color:var(--gold2);border-color:var(--gold);background:rgba(245,189,38,.24)}
+.rail-count{font-size:11.5px;font-weight:800;text-shadow:0 1px 4px #000}
+.vinyl-disc{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#fff2b2 0 18%,#111 20% 42%,var(--gold) 44% 52%,#18181b 54% 100%);border:2px solid var(--gold2);display:grid;place-items:center;font-size:13px;animation:spinDisc 4.5s linear infinite}
+.vinyl-disc.paused{animation-play-state:paused}
+@keyframes spinDisc{to{transform:rotate(360deg)}}
+
+/* Direct Messages (Chat) in E+ */
+.chat-list-pane{flex:1;overflow-y:auto;padding:12px}
+.search-box{width:100%;background:var(--surface2);border:1px solid rgba(245,189,38,.3);border-radius:12px;padding:10px 13px;font-size:13.5px;margin-bottom:12px}
+.online-strip{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;border-bottom:var(--goldBorder);margin-bottom:10px;scrollbar-width:none}
+.online-strip::-webkit-scrollbar{display:none}
+.online-friend{text-align:center;min-width:62px;cursor:pointer}
+.online-av-wrap{width:54px;height:54px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--gold);display:grid;place-items:center;font-size:24px;margin:0 auto 5px;position:relative}
+.green-dot{position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2.5px solid var(--bg)}
+.convo-row{display:flex;align-items:center;gap:11px;padding:10px;border-radius:14px;cursor:pointer}
+.convo-row:hover{background:var(--surface2)}
+.convo-av{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#1d202b,#0e1017);border:1px solid rgba(245,189,38,.45);display:grid;place-items:center;font-size:23px;position:relative;flex-shrink:0}
+.convo-info{flex:1;min-width:0}
+.convo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.convo-sub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.convo-sub.unread{color:var(--gold2);font-weight:800}
+
+.thread-pane{position:absolute;inset:0;background:var(--bg);z-index:25;display:flex;flex-direction:column}
+.thread-header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--surface);border-bottom:var(--goldBorder);gap:8px}
+.thread-user{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.thread-messages{
+ flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:9px;
+ position:relative;transition:background .28s ease;
+ --chat-out-bg:var(--royalGoldGrad);
+ --chat-out-text:#1a1102;
+ --chat-out-border:rgba(255,242,178,.55);
+ --chat-in-bg:var(--surface2);
+ --chat-in-text:var(--text);
+ --chat-in-border:rgba(245,189,38,.34);
+ --chat-accent:#ffe18a;
+}
+.msg-group{display:flex;flex-direction:column;max-width:78%;position:relative;z-index:1}
+.msg-group.me{align-self:flex-end;align-items:flex-end}
+.msg-group.them{align-self:flex-start;align-items:flex-start}
+.msg-bubble{padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.4;position:relative;word-break:break-word;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.msg-group.me .msg-bubble{background:var(--chat-out-bg);color:var(--chat-out-text);border:1px solid var(--chat-out-border);font-weight:750;border-bottom-right-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.msg-group.them .msg-bubble{background:var(--chat-in-bg);border:1px solid var(--chat-in-border);color:var(--chat-in-text);border-bottom-left-radius:5px}
+.msg-heart-tag{position:absolute;bottom:-9px;right:8px;background:var(--surface);border:1px solid var(--gold);border-radius:99px;padding:1px 6px;font-size:11px;box-shadow:0 3px 8px #0008}
+.msg-meta{font-size:10.5px;color:var(--chat-accent);opacity:.82;margin-top:4px}
+.msg-system-pill{
+ align-self:center;max-width:90%;text-align:center;
+ background:rgba(10,11,16,.84);backdrop-filter:blur(8px);
+ border:1px solid rgba(245,189,38,.42);color:var(--gold2);
+ font-size:11.5px;font-weight:750;padding:5px 12px;border-radius:99px;margin:4px 0;
+ box-shadow:0 4px 14px rgba(0,0,0,.45);
+}
+.chat-theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.chat-theme-opt{
+ background:var(--surface2);border:1.5px solid rgba(245,189,38,.28);border-radius:14px;
+ padding:10px;text-align:left;cursor:pointer;transition:transform .14s,border-color .14s;
+}
+.chat-theme-opt:active{transform:scale(.97)}
+.chat-theme-opt.active{border-color:var(--gold2);box-shadow:0 0 16px rgba(245,189,38,.32)}
+.chat-theme-swatch{height:38px;border-radius:10px;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;border:1px solid rgba(255,255,255,.12)}
+.swatch-pill-in{width:34%;height:12px;border-radius:99px}
+.swatch-pill-out{width:46%;height:14px;border-radius:99px}
+.msg-shared-reel{background:var(--surface);border:1px solid var(--gold);border-radius:14px;padding:10px;width:220px;cursor:pointer}
+.typing-dots{display:inline-flex;gap:4px;padding:10px 14px;background:var(--surface2);border-radius:16px}
+.typing-dots i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:bounceDot 1s infinite}
+.typing-dots i:nth-child(2){animation-delay:.18s}.typing-dots i:nth-child(3){animation-delay:.36s}
+@keyframes bounceDot{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+.thread-composer{display:flex;align-items:center;gap:7px;padding:9px 10px;background:var(--surface);border-top:var(--goldBorder)}
+.composer-input{flex:1;background:var(--surface2);border:1px solid rgba(245,189,38,.3);border-radius:99px;padding:10px 14px;font-size:13.5px;outline:none}
+.scroll-pane{flex:1;overflow-y:auto;padding:14px}
+.saved-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.saved-tile{border-radius:14px;overflow:hidden;border:var(--goldBorder);background:var(--surface2);aspect-ratio:9/14;position:relative;cursor:pointer}
+.saved-tile-bg{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10px}
+.bottom-nav{display:flex;align-items:center;justify-content:space-around;background:rgba(9,10,14,.96);border-top:var(--goldBorder);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:20;flex-shrink:0}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:10.5px;font-weight:750;position:relative;padding:3px 0}
+.nav-btn span{font-size:20px}
+.nav-btn.active{color:var(--gold2)}
+.nav-plus{width:42px;height:32px;border-radius:10px;background:var(--royalGoldGrad);color:#181204;font-weight:950;font-size:20px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(245,189,38,.35)}
+
+/* =========================================================
+   4. E++ APP VIEW (Energy_App_With_Ludo_v3 — Full Games, Themes, EB, Solar & Wallet)
+   ========================================================= */
+#screen-eplusplus{background:transparent;color:var(--text)}
+.epp-header{position:sticky;top:0;z-index:20;background:rgba(7,8,11,.92);backdrop-filter:blur(15px);border-bottom:var(--goldBorder);padding:10px max(14px,calc((100% - 950px)/2));display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.coinpill{border:1px solid var(--gold);background:linear-gradient(135deg,#1d1a10,#11131a);color:var(--gold2);border-radius:30px;padding:7px 12px;font-weight:900;cursor:pointer;font-size:12.5px;box-shadow:0 4px 14px rgba(245,189,38,.18)}
+.epp-main{max-width:950px;width:100%;margin:0 auto;padding:16px 15px 104px}
+.epp-page{display:none}.epp-page.active{display:block}
+.card{background:linear-gradient(180deg,rgba(20,22,30,.95),rgba(11,12,17,.98));border:var(--goldBorder);border-radius:var(--rad);padding:16px;margin:12px 0;box-shadow:var(--goldGlow)}
+.hero{background:linear-gradient(135deg,rgba(245,189,38,.22),rgba(16,18,26,.96));border:1.5px solid var(--gold);border-radius:calc(var(--rad) + 4px);padding:20px;margin:12px 0;box-shadow:0 12px 36px rgba(0,0,0,.7),0 0 28px rgba(245,189,38,.2)}
+.eyebrow{font-size:11px;color:var(--gold2);font-weight:900;letter-spacing:1.5px}
+.big{font-size:34px;font-weight:950;letter-spacing:-1px;margin:4px 0;background:var(--royalGoldGrad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.muted{font-size:13px;line-height:1.5;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.tile{background:linear-gradient(160deg,#161923,#0c0d13);border:var(--goldBorder);border-radius:var(--rad);padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.tile .ico{font-size:27px}.tile h3{font-size:15px;margin:8px 0 4px;color:var(--gold2)}.tile p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.stat{background:#090a0e;border:var(--goldBorder);border-radius:13px;padding:12px;flex:1;min-width:100px}
+.stat strong{display:block;font-size:20px;color:var(--gold2);margin-top:4px}
+.field{width:100%;padding:12px;border-radius:12px;background:#08090d;border:1px solid rgba(245,189,38,.32);color:var(--text);margin:7px 0}
+.primary{background:var(--royalGoldGrad);color:#1a1102;border-radius:13px;padding:12px 16px;font-weight:950;box-shadow:0 6px 18px rgba(245,189,38,.25)}
+.secondary{background:var(--surface2);color:var(--gold2);border:1px solid rgba(245,189,38,.35);border-radius:13px;padding:11px 14px;font-weight:800}
+.full{width:100%;margin-top:10px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+input[type=number]{width:100%;background:#08090d;color:var(--text);border:1px solid rgba(245,189,38,.32);border-radius:11px;padding:12px;margin:6px 0 12px}
+label{font-size:12px;color:var(--gold2);font-weight:700}
+.result{background:var(--surface2);border:1px solid var(--gold);border-radius:13px;padding:14px;margin-top:12px;color:var(--gold2)}
+
+.epp-bottomnav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:rgba(7,8,11,.96);backdrop-filter:blur(14px);border-top:var(--goldBorder);display:flex;justify-content:center;gap:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.epp-bottomnav button{flex:1;max-width:86px;background:transparent;color:var(--muted);padding:6px 2px;font-size:11px;font-weight:700}
+.epp-bottomnav button span{display:block;font-size:19px;margin-bottom:2px}
+.epp-bottomnav button.active{color:var(--gold2)}
+
+/* Ludo & Snake Ludo Board Styles */
+.gamehead{background:linear-gradient(135deg,#1d1708,#0b0c11);border:1.5px solid var(--gold);border-radius:var(--rad);padding:15px;text-align:center;box-shadow:0 0 24px rgba(245,189,38,.2)}
+.gamehead h1{background:var(--royalGoldGrad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:27px;letter-spacing:2px;margin:0}
+.gamearea{background:linear-gradient(#0c0e14,#06070a);border:var(--goldBorder);padding:14px;border-radius:var(--rad);margin-top:12px}
+.color-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.swatch-btn{width:34px;height:34px;border-radius:50%;border:3px solid transparent;box-shadow:0 2px 6px #0008;transition:transform .15s}
+.swatch-btn.active{border-color:#fff;transform:scale(1.16);box-shadow:0 0 12px #fff9}
+input[type=color]{width:42px;height:34px;padding:0;border:2px solid var(--gold);border-radius:10px;background:none;cursor:pointer}
+
+.dice-stage{perspective:420px;display:inline-block}
+.dice{width:62px;height:62px;border-radius:14px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),var(--diceBg,#fff);border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.52),0 12px 20px rgba(0,0,0,.55),inset 0 2px 4px rgba(255,255,255,.4);cursor:pointer;transform-style:preserve-3d;user-select:none}
+.dice.sm{width:54px;height:54px;border-radius:12px;box-shadow:0 5px 0 rgba(0,0,0,.5),0 8px 14px rgba(0,0,0,.5)}
+.dice.rolling{animation:dice3dTumble .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes dice3dTumble{
+ 0%{transform:translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)}
+ 25%{transform:translateY(-16px) rotateX(140deg) rotateY(80deg) rotateZ(25deg) scale(1.15)}
+ 50%{transform:translateY(-22px) rotateX(260deg) rotateY(190deg) rotateZ(-20deg) scale(1.18)}
+ 75%{transform:translateY(-8px) rotateX(330deg) rotateY(300deg) rotateZ(12deg) scale(1.06)}
+ 100%{transform:translateY(0) rotateX(360deg) rotateY(360deg) rotateZ(0deg) scale(1)}
+}
+.face{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:100%;height:100%;padding:15%}
+.pip{border-radius:50%;background:var(--dicePip,#1b1d24);margin:12%;visibility:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}.pip.on{visibility:visible}.pip.r{background:#ff3b30}
+
+.lboard{position:relative;max-width:620px;margin:10px auto;--bw:7px;perspective:900px}.lboard .ludoboard{margin:0;max-width:none}
+.ludoboard{display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);aspect-ratio:1;background:#f8f8f8;border:7px solid var(--gold);border-radius:17px;overflow:hidden;gap:1px}
+.lcell{background:#fff;display:grid;place-items:center;color:#111;font-size:clamp(6px,1.5vw,12px);position:relative;min-width:0;min-height:0}.lcell.path{background:#fff;border:1px solid #27384a}.lcell.safe:after{content:"★";color:#555}
+.lcell.wbox{background:#fff}.lcell.path.safe{font-size:clamp(8px,2.4vw,15px)}
+.lay{position:absolute;inset:var(--bw);pointer-events:none}
+.ctr{position:absolute;left:40%;top:40%;width:20%;height:20%;z-index:1}
+.slot{position:absolute;width:6.6%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:3px solid;z-index:2}
+.pl{position:absolute;width:6.6%;aspect-ratio:1;transform:translate(-50%,-62%);transition:left .14s linear,top .14s linear;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 4px #000b)}
+.pl svg{width:100%;height:100%}
+.pl.hop{animation:pawn3dHop .18s ease-out}
+@keyframes pawn3dHop{0%{transform:translate(-50%,-62%) scale(1)}50%{transform:translate(-50%,-105%) scale(1.28)}100%{transform:translate(-50%,-62%) scale(1)}}
+.pl.can{pointer-events:auto!important;cursor:pointer;z-index:14;animation:pl3dPulse .55s infinite alternate}
+@keyframes pl3dPulse{from{transform:translate(-50%,-62%) scale(1.1)}to{transform:translate(-50%,-86%) scale(1.44);filter:drop-shadow(0 0 10px #ffe18a) drop-shadow(0 6px 6px #000c)}}
+
+.playerchips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.playerchip{background:#12141c;border:1px solid rgba(245,189,38,.28);border-radius:13px;padding:10px;text-align:center;cursor:pointer}
+.playerchip.active{border:2px solid var(--gold);box-shadow:0 0 16px rgba(245,189,38,.4)}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px}
+.playerchip .st{font-size:11px;color:var(--muted);margin-top:4px}
+.msg{text-align:center;font-weight:800;margin:10px 0;min-height:24px;color:var(--gold2)}
+.gamebtn{font-size:18px;padding:15px 22px}
+
+.snake-yard{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:620px;margin:8px auto}
+.syard-box{background:#11131b;border:1.5px solid rgba(245,189,38,.3);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.syard-box.active{border-color:var(--gold);box-shadow:0 0 14px rgba(245,189,38,.38)}
+.syard-pawns{display:flex;gap:4px;align-items:center}
+.syard-pawn{width:30px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:#ffffff12;border:1.5px solid #ffffff22}
+.syard-pawn.inplay{opacity:.42}
+.syard-pawn.can{opacity:1!important;cursor:pointer;border-color:#ffe18a;background:#f5bd2638;animation:yardPulse .55s infinite alternate}
+@keyframes yardPulse{from{transform:scale(1.04)}to{transform:scale(1.26);box-shadow:0 0 10px #ffe18a}}
+
+.snakeboard{position:relative;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);aspect-ratio:1;border:6px solid var(--gold);border-radius:13px;overflow:hidden;background:#fff;max-width:620px;margin:10px auto}
+.scell{border:1px solid #fff8;display:flex;align-items:flex-start;padding:2px;color:#171717;font-size:clamp(8px,2vw,14px);font-weight:800;position:relative}
+.scell:nth-child(4n+1){background:#e4434a}.scell:nth-child(4n+2){background:#f39a27}.scell:nth-child(4n+3){background:#f1d32b}.scell:nth-child(4n){background:#4198d5}
+.scell.safe{outline:2px solid #fff;outline-offset:-4px}
+.snakeoverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lay2{position:absolute;inset:0;pointer-events:none}
+.stok{position:absolute;width:6.8%;aspect-ratio:1;transform:translate(-50%,-64%);transition:left .14s linear,top .14s linear;z-index:6;pointer-events:none;filter:drop-shadow(0 4px 5px #000c)}
+.stok.hop{animation:pawn3dHop .18s ease-out}
+.stok.can{pointer-events:auto!important;cursor:pointer;z-index:16;animation:pl3dPulse .55s infinite alternate}
+
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:10px}
+.theme-card{border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s}
+.theme-card:active{transform:scale(.97)}
+.theme-card.active{border-color:var(--gold);box-shadow:0 0 14px rgba(245,189,38,.35)}
+.theme-bar{height:26px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(255,255,255,.12)}
+.free-badge{display:inline-block;font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:99px;background:rgba(56,217,138,.18);color:#4ade80;border:1px solid rgba(56,217,138,.4);margin-left:4px}
+.prem-badge{display:inline-block;font-size:9.5px;font-weight:950;padding:2px 6px;border-radius:99px;background:var(--royalGoldGrad);color:#1a1102;border:1px solid #fff3b0;margin-left:4px}
+.prem-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.prem-plan-card{background:linear-gradient(165deg,#1b160a,#0b0c11);border:1.5px solid rgba(245,189,38,.45);border-radius:16px;padding:13px;text-align:center;position:relative;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.prem-plan-card.best{border-color:#fff0a8;box-shadow:0 0 22px rgba(245,189,38,.28)}
+.prem-plan-tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--royalGoldGrad);color:#1a1102;font-size:9.5px;font-weight:950;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.cat-chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.cat-chips::-webkit-scrollbar{display:none}
+.cat-chip{padding:6px 11px;border-radius:99px;background:var(--surface2);border:1px solid rgba(245,189,38,.28);color:var(--muted);font-size:11.5px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.cat-chip.active{background:var(--royalGoldGrad);color:#1a1102;border-color:transparent}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.tier-card{background:#090a0e;border:1px solid var(--gold);border-radius:14px;padding:12px;text-align:center}
+.tier-card b{display:block;font-size:16px;color:var(--gold2);margin:4px 0}
+
+/* =========================================================
+   5. SHARED MODALS, OVERLAYS & CALL UI
+   ========================================================= */
+.overlay-backdrop{position:fixed;inset:0;background:rgba(4,5,9,.86);backdrop-filter:blur(7px);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.overlay-backdrop.center{align-items:center;padding:14px}
+.bottom-sheet{width:min(520px,100%);background:var(--surface);border-top:var(--goldBorder);border-radius:22px 22px 0 0;padding:16px;max-height:78dvh;display:flex;flex-direction:column}
+.modal-box{width:min(440px,100%);background:linear-gradient(180deg,#151822,#0b0c11);border:var(--goldBorder);border-radius:22px;padding:20px;max-height:88dvh;overflow-y:auto;box-shadow:var(--goldGlow)}
+.primary-btn{background:var(--royalGoldGrad);color:#1b1506;font-weight:950;border-radius:12px;padding:11px 16px;width:100%}
+
+.call-screen{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 20%,rgba(245,189,38,.22),#050507 72%);display:flex;flex-direction:column;justify-content:space-between;padding:24px 18px calc(26px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
+.call-header{text-align:center}
+.call-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;margin:14px 0}
+.call-avatar-pulse{width:124px;height:124px;border-radius:50%;background:var(--royalGoldGrad);color:#1a1102;display:grid;place-items:center;font-size:54px;animation:callPulse 1.8s infinite}
+@keyframes callPulse{0%{box-shadow:0 0 0 0 rgba(245,189,38,.55)}70%{box-shadow:0 0 0 26px rgba(245,189,38,0)}100%{box-shadow:0 0 0 0 rgba(245,189,38,0)}}
+.self-pip{position:absolute;right:8px;bottom:8px;width:112px;height:156px;border-radius:16px;background:#11131c;border:2px solid var(--gold);overflow:hidden;display:grid;place-items:center;box-shadow:0 10px 28px #000b}
+.self-pip video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.call-controls{display:flex;align-items:center;justify-content:center;gap:16px}
+.call-ctrl-btn{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(245,189,38,.35);font-size:22px;display:grid;place-items:center}
+.call-ctrl-btn.off{background:var(--royalGoldGrad);color:#111}
+.call-end-btn{width:64px;height:64px;border-radius:50%;background:#ef4444;color:#fff;font-size:25px;display:grid;place-items:center;box-shadow:0 8px 24px rgba(239,68,68,.5)}
+
+.story-viewer{position:fixed;inset:0;z-index:75;background:#050609;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:12px}
+.story-bars{display:flex;gap:5px;margin-bottom:10px}
+.story-bar-seg{flex:1;height:3px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.story-bar-fill{height:100%;background:var(--gold);width:0%}
+.story-body{flex:1;border-radius:18px;border:var(--goldBorder);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.story-tap-left,.story-tap-right{position:absolute;top:0;bottom:0;width:38%;z-index:4}
+.story-tap-left{left:0}.story-tap-right{right:0}
+
+.legal-modal{position:fixed;inset:0;z-index:75;background:#050507f7;overflow-y:auto;padding:18px 16px 60px}
+.legal-box{max-width:760px;margin:auto;background:var(--surface);border:var(--goldBorder);border-radius:18px;padding:18px}
+.legal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.legal-tabs button{padding:9px 13px;border-radius:10px;background:var(--surface2);color:var(--text);font-weight:700;font-size:13px}
+.legal-tabs button.on{background:var(--royalGoldGrad);color:#201a09}
+
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:95;background:linear-gradient(135deg,#1b170b,#0d0e13);color:var(--gold2);border:1px solid var(--gold);border-radius:99px;padding:8px 16px;font-size:12.5px;font-weight:800;box-shadow:0 10px 26px #000b;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- =========================================================================
+     SCREEN 1: ROYAL GOLD INSTAGRAM-STYLE LOGIN PAGE
+     ========================================================================= -->
+<section id="screen-login" class="screen active">
+ <div class="ig-login-wrap">
+  <div class="ig-card">
+   <div class="ig-logo-hero" id="loginHeroLogo"></div>
+   <h1 class="ig-script-title">ENERGY</h1>
+   <p class="ig-subtitle">Royal Edition · Reels, Chat, Ludo &amp; Solar Hub</p>
+
+   <div class="ig-auth-tabs">
+    <button type="button" class="ig-auth-tab active" id="tabAuthUser" onclick="switchAuthTab('user')">Username / Email</button>
+    <button type="button" class="ig-auth-tab" id="tabAuthPhone" onclick="switchAuthTab('phone')">📱 Phone Login</button>
+   </div>
+
+   <div id="authUserPanel">
+    <div class="ig-input-group">
+     <input class="ig-input" id="loginUserInput" placeholder="Phone number, username, or email" autocomplete="username">
+    </div>
+    <div class="ig-input-group">
+     <input class="ig-input" id="loginPassInput" type="password" placeholder="Password" style="padding-right:58px" autocomplete="current-password" onkeydown="if(event.key==='Enter')handleUserLogin()">
+     <button type="button" class="ig-show-btn" id="togglePassBtn" onclick="togglePasswordVisibility()">Show</button>
+    </div>
+    <button type="button" class="ig-primary-btn" onclick="handleUserLogin()">Log in</button>
+   </div>
+
+   <div id="authPhonePanel" class="hidden">
+    <div class="ig-phone-row">
+     <select class="ig-cc" id="phoneCountryCode" aria-label="Country code">
+      <option value="+91">🇮🇳 +91</option>
+      <option value="+1">🇺🇸 +1</option>
+      <option value="+44">🇬🇧 +44</option>
+      <option value="+971">🇦🇪 +971</option>
+     </select>
+     <input class="ig-input" id="phoneNumberInput" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number" style="margin:0;flex:1">
+    </div>
+    <div id="otpVerifyBox" class="hidden" style="margin-bottom:8px">
+     <div style="font-size:11.5px;color:var(--gold2);margin-bottom:5px" id="otpHintText">OTP sent! Enter 6-digit code:</div>
+     <input class="ig-input" id="phoneOtpInput" type="text" maxlength="6" placeholder="Enter 6-digit OTP (e.g. 123456)" onkeydown="if(event.key==='Enter')verifyPhoneOtp()">
+     <button type="button" class="ig-primary-btn" onclick="verifyPhoneOtp()">Verify OTP &amp; Log in</button>
+    </div>
+    <button type="button" class="ig-primary-btn" id="sendOtpBtn" onclick="sendPhoneOtp()">Send Login OTP</button>
+   </div>
+
+   <div class="ig-or-row">OR</div>
+
+   <button type="button" class="ig-oauth-btn" onclick="openGmailModal()">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.1 7.4 24 12 24z"/></svg>
+    <span>Continue with Gmail</span>
+   </button>
+
+   <button type="button" class="ig-guest-btn" onclick="loginAsGuest()">
+    <span>👑 Continue as Guest Account</span>
+   </button>
+
+   <button type="button" class="ig-forgot-link" style="width:100%" onclick="openForgotModal()">Forgot password?</button>
+  </div>
+
+  <div class="ig-card" style="padding:13px;text-align:center;font-size:12.5px">
+   New to Energy? <button type="button" style="color:var(--gold2);font-weight:800" onclick="loginAsGuest()">Quick Start with Guest or Gmail</button>
+  </div>
+  <div class="ig-footer-meta">Energy Royal Super App · E+ Reels &amp; Chat · E++ Ludo &amp; Solar</div>
+ </div>
+</section>
+
+<!-- =========================================================================
+     SCREEN 2: ROYAL GOLD INSTAGRAM-STYLE HOME PAGE (WITH E+ & E++ ICONS)
+     ========================================================================= -->
+<section id="screen-home" class="screen">
+ <header class="ig-top-nav">
+  <div class="ig-wordmark" onclick="renderHomeFeed()">
+   <span id="homeHeaderLogo"></span>
+   <span>ENERGY</span>
+  </div>
+  <div class="ig-top-icons">
+   <button class="app-launch-pill eplus" onclick="openApp('eplus')" title="Open E+ Reels & Chat">
+    <span>👑 E+</span>
+   </button>
+   <button class="app-launch-pill eplusplus" onclick="openApp('eplusplus')" title="Open E++ Ludo, Snake Ludo & Wallet">
+    <span>⚡ E++</span>
+   </button>
+   <button class="ig-icon-btn" onclick="openCreatePostModal()" title="Create Post">＋</button>
+   <button class="ig-icon-btn" onclick="openApp('eplus','chat')" title="Direct Messages">
+    💬<span class="badge-dot" id="homeDmBadge">2</span>
+   </button>
+  </div>
+ </header>
+
+ <!-- Prominent Dual App Launcher Cards (1st Icon: E+ | 2nd Icon: E++) -->
+ <div class="launcher-dock">
+  <button class="launcher-card" onclick="openApp('eplus')">
+   <div id="launcherLogoEPlus"></div>
+   <div>
+    <span class="launcher-title">E+ Reels &amp; Chat</span>
+    <span class="launcher-sub">Reels, Stories, DM, Audio &amp; Video Call</span>
+   </div>
+  </button>
+  <button class="launcher-card" onclick="openApp('eplusplus')">
+   <div id="launcherLogoEPlusPlus"></div>
+   <div>
+    <span class="launcher-title">E++ Ludo &amp; Solar</span>
+    <span class="launcher-sub">4-Pawn Ludo, Snake Ludo, 🪙₹<b class="gbal">250</b></span>
+   </div>
+  </button>
+ </div>
+
+ <div class="stories-wrap" id="homeStoriesBar"></div>
+ <div id="homeFeedStream"></div>
+
+ <nav class="ig-bottom-bar">
+  <button class="ig-nav-tab active" onclick="renderHomeFeed();window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</button>
+  <button class="ig-nav-tab" onclick="openCreatePostModal()"><span>➕</span>Post</button>
+  <button class="ig-nav-tab" onclick="openApp('eplus')" style="color:var(--gold2)"><span>🎬</span>E+ Reels</button>
+  <button class="ig-nav-tab" onclick="openApp('eplusplus')" style="color:var(--gold)"><span>🎲</span>E++ Ludo</button>
+  <button class="ig-nav-tab" onclick="openProfileDrawer()"><span>👑</span>Profile</button>
+ </nav>
+</section>
+
+<!-- =========================================================================
+     SCREEN 3: E+ STANDALONE APP (Reels & Chat)
+     ========================================================================= -->
+<section id="screen-eplus" class="screen">
+ <header class="top-bar">
+  <div class="brand" onclick="epSwitchTab('reels')"><span id="eplusHeaderLogo"></span> <span>E+ REELS &amp; CHAT</span></div>
+  <div class="top-actions">
+   <button class="pill-btn" onclick="goHome()" title="Back to Instagram Home">🏠 Home</button>
+   <button class="pill-btn" style="background:var(--royalGoldGrad);color:#1a1102;border:0" onclick="openApp('eplusplus')" title="Switch to E++ Ludo">E++</button>
+   <button class="icon-circle" onclick="epSwitchTab('chat')" title="Direct Messages">
+    💬<span class="badge-dot" id="headerUnreadBadge">2</span>
+   </button>
+   <button class="icon-circle" onclick="quickVideoCall()" title="Instant Video Call">📹</button>
+  </div>
+ </header>
+
+ <section class="stories-wrap" id="storiesBar"></section>
+
+ <main class="view-area">
+  <section id="view-reels" class="tab-view active">
+   <div class="reels-scroller" id="reelsScroller"></div>
+  </section>
+
+  <section id="view-chat" class="tab-view">
+   <div class="chat-list-pane">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+     <strong style="font-size:17px;color:var(--gold2)">Direct Messages</strong>
+     <button class="pill-btn" onclick="openUploadModal('reel')">＋ Share Reel</button>
+    </div>
+    <input class="search-box" id="chatSearch" placeholder="🔍 Search friends or messages..." oninput="renderChatList()">
+    <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px">ACTIVE NOW</div>
+    <div class="online-strip" id="onlineFriendsRow"></div>
+    <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin:6px 0">MESSAGES</div>
+    <div id="convoList"></div>
+   </div>
+
+   <div id="chatThreadPane" class="thread-pane hidden">
+    <div class="thread-header">
+     <button class="icon-circle" onclick="closeChatThread()">←</button>
+     <div class="thread-user">
+      <div class="convo-av" style="width:38px;height:38px;font-size:18px" id="threadAv">☀️</div>
+      <div style="min-width:0">
+       <div style="font-weight:850;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="threadName">Aarav</div>
+       <div style="font-size:11px;color:#4ade80" id="threadStatus">● Active now</div>
+      </div>
+     </div>
+     <div style="display:flex;gap:6px">
+      <button class="icon-circle" onclick="openChatThemeSheet('thread')" title="Royal Gold Chat Theme">🎨</button>
+      <button class="icon-circle" onclick="initiateCall('audio')" title="Audio Call">📞</button>
+      <button class="icon-circle" style="background:var(--royalGoldGrad);color:#181204;border:0" onclick="initiateCall('video')" title="Video Call">📹</button>
+     </div>
+    </div>
+    <div class="thread-messages" id="threadMessages"></div>
+    <div class="thread-composer">
+     <button class="icon-circle" onclick="sendQuickPhoto()" title="Send Photo">🖼️</button>
+     <button class="icon-circle" id="voiceNoteBtn" onclick="toggleVoiceNote()" title="Send Voice Note">🎙️</button>
+     <input class="composer-input" id="msgInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendMessage()">
+     <button class="pill-btn" style="background:var(--royalGoldGrad);border:0;color:#1a1102;padding:9px 14px" onclick="sendMessage()">Send</button>
+    </div>
+   </div>
+  </section>
+
+  <section id="view-saved" class="tab-view">
+   <div class="scroll-pane">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+     <div>
+      <div style="font-size:11px;font-weight:900;color:var(--gold2);letter-spacing:1px">COLLECTION</div>
+      <h2 style="margin:2px 0;font-size:20px">🔖 Saved Reels</h2>
+     </div>
+     <button class="pill-btn" onclick="epSwitchTab('reels')">Back to Feed</button>
+    </div>
+    <div id="savedGrid" class="saved-grid"></div>
+   </div>
+  </section>
+
+  <section id="view-profile" class="tab-view">
+   <div class="scroll-pane">
+    <div class="card" style="text-align:center">
+     <div id="eplusProfileLogo" style="display:flex;justify-content:center;margin:0 auto 10px"></div>
+     <h2 style="margin:0;font-size:19px;color:var(--gold2)" id="profDisplayName">@energy.creator</h2>
+     <p style="margin:4px 0 12px;color:var(--muted);font-size:12.5px">Royal Gold Creator · Connected to Energy Super App</p>
+     <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px">
+      <div class="card" style="margin:0;padding:10px;flex:1"><strong style="font-size:18px;color:var(--gold2)" id="statReelsCount">4</strong><div style="font-size:11px;color:var(--muted)">Reels</div></div>
+      <div class="card" style="margin:0;padding:10px;flex:1"><strong style="font-size:18px;color:var(--gold2)" id="statSavedCount">1</strong><div style="font-size:11px;color:var(--muted)">Saved</div></div>
+      <div class="card" style="margin:0;padding:10px;flex:1"><strong style="font-size:18px;color:var(--gold2)">1.4K</strong><div style="font-size:11px;color:var(--muted)">Followers</div></div>
+     </div>
+     <input class="field" id="editHandleInput" placeholder="Change display handle..." value="@energy.creator">
+     <button class="primary-btn" onclick="saveProfileName()">Save Profile Handle</button>
+     <div class="card" style="margin-top:12px;text-align:left">
+      <div class="row" style="margin-bottom:4px">
+       <strong style="color:var(--gold2);font-size:14px">👑 Royal Gold Chat Themes</strong>
+       <span style="font-size:11px;color:var(--muted)" id="globalChatThemeLabel">Royal Gold Crown</span>
+      </div>
+      <p class="muted" style="margin:0 0 6px;font-size:12px">Customize your Direct Messages wallpaper &amp; 24K gold message bubbles:</p>
+      <div class="chat-theme-grid" id="profileChatThemeGrid"></div>
+     </div>
+     <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="pill-btn" style="flex:1;justify-content:center;padding:10px" onclick="goHome()">🏠 Instagram Home</button>
+      <button class="pill-btn" style="flex:1;justify-content:center;padding:10px;border-color:#ef4444;color:#fca5a5" onclick="logoutAll()">↪ Log Out</button>
+     </div>
+    </div>
+   </div>
+  </section>
+ </main>
+
+ <nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="reels" onclick="epSwitchTab('reels')"><span>🎬</span>Reels</button>
+  <button class="nav-btn" data-tab="chat" onclick="epSwitchTab('chat')"><span>💬</span>Chat<em class="badge-dot" id="navUnreadBadge" style="top:0;right:18%">2</em></button>
+  <button class="nav-btn" onclick="openUploadModal('reel')"><div class="nav-plus">＋</div></button>
+  <button class="nav-btn" data-tab="saved" onclick="epSwitchTab('saved')"><span>🔖</span>Saved</button>
+  <button class="nav-btn" data-tab="profile" onclick="epSwitchTab('profile')"><span>👑</span>Profile</button>
+ </nav>
+</section>
+
+<!-- =========================================================================
+     SCREEN 4: E++ STANDALONE APP (Ludo v3, Snake Ludo, Themes, EB, Solar & Wallet)
+     ========================================================================= -->
+<section id="screen-eplusplus" class="screen">
+ <header class="epp-header">
+  <div class="brand" onclick="eppNavigate('epp-home')" style="cursor:pointer"><span id="eppHeaderLogo"></span> <span>E++ ROYAL</span></div>
+  <div class="top-actions">
+   <button class="secondary" style="padding:6px 10px;font-size:12px" onclick="goHome()">🏠 Home</button>
+   <button class="secondary" style="padding:6px 10px;font-size:12px" onclick="openApp('eplus')">👑 E+</button>
+   <button class="secondary" style="padding:6px 10px;font-size:12px" onclick="eppNavigate('epp-themes')">🎨 Theme</button>
+   <div class="coinpill" onclick="eppNavigate('epp-wallet')">🪙 ₹<b id="headGold">250</b> · ⚡<b id="headCoins">100</b></div>
+   <button class="secondary" style="padding:7px 10px;font-size:12px" onclick="logoutAll()">↪</button>
+  </div>
+ </header>
+
+ <main class="epp-main">
+  <section id="epp-home" class="epp-page active">
+   <div class="row"><div><div class="eyebrow">E++ GAMING &amp; ENERGY SUITE</div><h2 style="margin:4px 0">Your daily energy</h2></div><div class="muted" id="welcome">Hello, Guest 👋</div></div>
+   <div class="hero">
+    <div class="eyebrow">GOLD COIN &amp; ENERGY WALLET</div>
+    <div class="muted">Gold Balance: <b>🪙 ₹<span id="homeGold">250</span></b> · Energy Points: <b><span id="homeCoins">100</span> ⚡</b></div>
+    <div class="big">🪙 ₹<span id="homeGoldBig">250</span></div>
+    <div class="muted">Ludo &amp; Snake Ludo (Total 4 Pawns Each · 3D Pawn &amp; 3D Dice Movement · Custom Colors · Tap to Move).</div>
+    <div class="actions">
+     <button class="primary" onclick="dailyBonus()">Daily bonus +₹5</button>
+     <button class="secondary" onclick="eppNavigate('epp-wallet')">Wallet &amp; Withdraw</button>
+    </div>
+   </div>
+   <div class="grid">
+    <div class="tile"><div class="ico">🎲</div><h3>Ludo (4 Pawns)</h3><p>3D Movement · Custom Colors · Tap to Move · ₹5 / ₹20 / ₹40</p><button class="primary" onclick="eppNavigate('epp-ludo')">Play Ludo</button></div>
+    <div class="tile"><div class="ico">🐍</div><h3>Snake Ludo (4 Pawns)</h3><p>All 4 Pawns Visible · 3D Movement · Tap to Move · ₹5 / ₹40 / ₹100</p><button class="primary" onclick="eppNavigate('epp-snake')">Play Snake Ludo</button></div>
+    <div class="tile"><div class="ico">🎨</div><h3>Custom Theme App</h3><p>Change app colors, surfaces, corner style, pawn &amp; dice colors</p><button class="primary" onclick="eppNavigate('epp-themes')">Open Themes</button></div>
+    <div class="tile"><div class="ico">⚡</div><h3>Electricity &amp; Solar</h3><p>Meter reading, EB bill &amp; solar savings calculator</p><button class="secondary" onclick="eppNavigate('epp-electricity')">Open</button></div>
+   </div>
+   <div class="card">
+    <div class="row"><div><b>📜 Legal &amp; Policies</b><div class="muted">Terms &amp; Conditions · Privacy Policy · Copyright ©</div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <button class="secondary" onclick="openLegal('tc')">Terms</button>
+     <button class="secondary" onclick="openLegal('pp')">Privacy</button>
+     <button class="secondary" onclick="openLegal('cp')">Copyright ©</button>
+    </div></div>
+   </div>
+  </section>
+
+  <section id="epp-themes" class="epp-page">
+   <div class="eyebrow">5,000 FREE + 10,000 PREMIUM THEMES</div>
+   <h2>🎨 15,000+ Themes &amp; VIP Studio</h2>
+
+   <!-- 10K PREMIUM THEME SUBSCRIPTION PLAN CARD -->
+   <div class="card" style="border:1.5px solid var(--gold);background:linear-gradient(145deg,rgba(245,189,38,.16),rgba(12,13,19,.98))">
+    <div class="row" style="margin-bottom:6px">
+     <div>
+      <span class="eyebrow">👑 ROYAL VIP ACCESS</span>
+      <h3 style="margin:2px 0;color:var(--gold2)">10,000+ Premium Themes Subscription</h3>
+     </div>
+     <span class="prem-badge" id="vipSubStatusBadge">🔒 LOCKED</span>
+    </div>
+    <p class="muted" style="margin:0 0 8px" id="vipSubStatusDesc">Unlock all <b>10,000 exclusive 24K Royal Gold, Holographic, 3D Animated &amp; Ultra-Luxury App + Chat Themes</b>.</p>
+    <div class="prem-plan-grid">
+     <div class="prem-plan-card">
+      <div class="muted" style="font-size:11.5px;font-weight:800">WEEKLY PASS</div>
+      <div style="font-size:24px;font-weight:950;color:var(--gold2);margin:4px 0">₹199<small style="font-size:11px;color:var(--muted)"> / week</small></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:9px">7 Days · All 10,000 Premium Themes</div>
+      <button class="secondary full" style="margin:0;padding:9px" onclick="openPremSubModal('week')">Subscribe ₹199</button>
+     </div>
+     <div class="prem-plan-card best">
+      <span class="prem-plan-tag">🔥 MOST POPULAR</span>
+      <div class="muted" style="font-size:11.5px;font-weight:800">MONTHLY VIP</div>
+      <div style="font-size:24px;font-weight:950;color:var(--gold2);margin:4px 0">₹499<small style="font-size:11px;color:var(--muted)"> / month</small></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:9px">30 Days · 10K Premium + Chat Wallpapers</div>
+      <button class="primary full" style="margin:0;padding:9px" onclick="openPremSubModal('month')">Subscribe ₹499</button>
+     </div>
+     <div class="prem-plan-card">
+      <span class="prem-plan-tag">💎 SAVE 67%</span>
+      <div class="muted" style="font-size:11.5px;font-weight:800">YEARLY CROWN</div>
+      <div style="font-size:24px;font-weight:950;color:var(--gold2);margin:4px 0">₹1,999<small style="font-size:11px;color:var(--muted)"> / year</small></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:9px">365 Days · Full 10K Library + Future Drops</div>
+      <button class="primary full" style="margin:0;padding:9px" onclick="openPremSubModal('year')">Subscribe ₹1,999</button>
+     </div>
+    </div>
+   </div>
+
+   <div class="card">
+    <div class="row" style="margin-bottom:6px">
+     <h3 style="margin:0">1. Browse 5,000 Free + 10,000 Premium Themes</h3>
+     <span class="muted" style="font-size:12px" id="themeCountLabel">15,000 Themes</span>
+    </div>
+    <input class="field" id="themeSearchInput" placeholder="🔍 Search 15,000 themes (5,000 Free + 10,000 Premium)..." oninput="resetAndRender5kThemes()">
+    <div class="cat-chips" id="themeCatChips"></div>
+    <div class="theme-grid" id="themePresets"></div>
+    <div class="actions" style="margin-top:12px">
+     <button class="secondary" id="loadMoreThemesBtn" onclick="loadMore5kThemes()">⬇ Load More Themes</button>
+     <button class="primary" onclick="pickRandom5kTheme()">🎲 Surprise Me (Random Theme)</button>
+    </div>
+   </div>
+   <div class="card">
+    <h3>2. Custom App Colors &amp; Shape</h3>
+    <div class="grid">
+     <div><label>Background Color</label><input type="color" id="thBg" value="#0b0c10" onchange="updateCustomAppTheme()"></div>
+     <div><label>Card Surface Color</label><input type="color" id="thSurf" value="#17191f" onchange="updateCustomAppTheme()"></div>
+     <div><label>Primary Gold / Accent</label><input type="color" id="thGold" value="#f5bd26" onchange="updateCustomAppTheme()"></div>
+     <div><label>Text Color</label><input type="color" id="thText" value="#f8f8fa" onchange="updateCustomAppTheme()"></div>
+    </div>
+    <label style="display:block;margin-top:10px">Corner Roundness: <b id="thRadVal">18px</b></label>
+    <input type="range" id="thRad" min="4" max="28" value="18" style="width:100%" oninput="updateCustomAppTheme()">
+    <div class="actions">
+     <button class="primary" onclick="saveAppTheme()">💾 Save Custom Theme</button>
+     <button class="secondary" onclick="resetAppTheme()">🔄 Reset Default</button>
+    </div>
+   </div>
+   <div class="card">
+    <h3>3. Custom 3D Pawn &amp; 3D Dice Colors</h3>
+    <p class="muted">Applies to both <b>Ludo (4 Pawns)</b> and <b>Snake Ludo (4 Pawns)</b>:</p>
+    <div class="row" style="margin-top:8px">
+     <div>
+      <label>3D Pawn Color</label>
+      <div class="color-bar" id="pawnSwatchesTheme">
+       <button class="swatch-btn" style="background:#e4434a" onclick="setCustomPawn('#e4434a')"></button>
+       <button class="swatch-btn" style="background:#2587df" onclick="setCustomPawn('#2587df')"></button>
+       <button class="swatch-btn" style="background:#f5bd26" onclick="setCustomPawn('#f5bd26')"></button>
+       <button class="swatch-btn" style="background:#48a653" onclick="setCustomPawn('#48a653')"></button>
+       <button class="swatch-btn" style="background:#a855f7" onclick="setCustomPawn('#a855f7')"></button>
+       <input type="color" id="customPawnPicker2" value="#e4434a" onchange="setCustomPawn(this.value)">
+      </div>
+     </div>
+     <div>
+      <label>3D Dice Color</label>
+      <div class="color-bar" id="diceSwatchesTheme">
+       <button class="swatch-btn" style="background:#ffffff" onclick="setCustomDice('#ffffff','#1b1d24')"></button>
+       <button class="swatch-btn" style="background:#f5bd26" onclick="setCustomDice('#f5bd26','#1f1500')"></button>
+       <button class="swatch-btn" style="background:#181b24" onclick="setCustomDice('#181b24','#ffe18a')"></button>
+       <button class="swatch-btn" style="background:#e4434a" onclick="setCustomDice('#e4434a','#ffffff')"></button>
+       <button class="swatch-btn" style="background:#2587df" onclick="setCustomDice('#2587df','#ffffff')"></button>
+       <input type="color" id="customDicePicker2" value="#ffffff" onchange="setCustomDice(this.value,contrastPip(this.value))">
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section id="epp-electricity" class="epp-page"><div class="eyebrow">POWER TRACKER</div><h2>⚡ Electricity &amp; EB Bill</h2><div class="card"><h3>Meter reading</h3><label>Previous meter reading (units)</label><input id="prev" type="number" min="0" value="1250"><label>Current meter reading (units)</label><input id="curr" type="number" min="0" value="1430"><label>Estimated rate per unit (₹)</label><input id="rate" type="number" min="0" step=".01" value="5"><label>Fixed charge (₹)</label><input id="fixed" type="number" min="0" value="50"><button class="primary full" onclick="calcBill()">Calculate EB bill</button><div id="billResult" class="result hidden"></div></div></section>
+
+  <section id="epp-solar" class="epp-page"><div class="eyebrow">CLEAN POWER</div><h2>☀️ Solar Energy Dashboard</h2><div class="grid"><div class="stat">Today generation<strong id="solarGen">8.4 kWh</strong></div><div class="stat">Home usage<strong id="solarUse">6.2 kWh</strong></div><div class="stat">Estimated savings<strong id="solarSave">₹31.00</strong></div></div><div class="card"><h3>Solar calculator</h3><label>Solar capacity (kW)</label><input id="capacity" type="number" min="0" step=".1" value="3"><label>Sun hours per day</label><input id="sunhours" type="number" min="0" step=".1" value="4.5"><label>Electricity value per unit (₹)</label><input id="solarRate" type="number" min="0" step=".1" value="5"><label>Daily household usage (kWh)</label><input id="usage" type="number" min="0" step=".1" value="6.2"><button class="primary full" onclick="calcSolar()">Calculate solar output &amp; savings</button><div id="solarResult" class="result hidden"></div></div></section>
+
+  <section id="epp-wallet" class="epp-page">
+   <div class="eyebrow">EARNING &amp; WALLET CENTRE</div>
+   <h2>🪙 Gold Coin &amp; Earning Wallet</h2>
+   <div class="hero">
+    <div class="row">
+     <div><div class="muted">Gold Coin Balance (Game &amp; Withdraw)</div><div class="big">🪙 ₹<span id="walletGold">250</span></div></div>
+     <div><div class="muted">Energy Reward Points</div><div class="big" style="font-size:26px">⚡ <span id="walletCoins">100</span></div></div>
+    </div>
+    <div class="actions">
+     <button class="primary" onclick="dailyBonus()">Daily Check-In +₹5 🪙</button>
+     <button class="secondary" onclick="watchEarnTask()">🎬 Watch &amp; Earn +₹10 🪙</button>
+    </div>
+   </div>
+   <div class="card">
+    <h3>💰 Earning System</h3>
+    <div class="grid" style="margin-top:8px">
+     <div class="stat">Total Gold Earned<strong id="earnT">₹0</strong></div>
+     <div class="stat">Entry Spent<strong id="spendT">₹0</strong></div>
+     <div class="stat">Total Withdrawn<strong id="withdrawnT">₹0</strong></div>
+     <div class="stat">Games / Wins<strong><span id="gamesCount">0</span> / <span id="winsCount">0</span></strong></div>
+    </div>
+    <div class="actions">
+     <button class="secondary" onclick="addGoldTopup(50)">＋ Add 🪙₹50</button>
+     <button class="secondary" onclick="addGoldTopup(100)">＋ Add 🪙₹100</button>
+     <button class="secondary" onclick="claimReferral()">🎁 Refer Bonus +₹25</button>
+    </div>
+   </div>
+   <div class="card">
+    <h3>💸 Withdrawal Option (Minimum ₹100)</h3>
+    <p class="muted">Withdraw your Gold Coin balance via UPI or Bank Transfer. Minimum withdrawal amount is <b>₹100</b>.</p>
+    <label>Withdrawal Amount (₹) — Minimum ₹100</label>
+    <input id="wdAmount" type="number" min="100" placeholder="Enter amount (min ₹100)">
+    <div class="actions" style="margin:4px 0 10px">
+     <button class="secondary" type="button" onclick="$('wdAmount').value=100">₹100</button>
+     <button class="secondary" type="button" onclick="$('wdAmount').value=250">₹250</button>
+     <button class="secondary" type="button" onclick="$('wdAmount').value=500">₹500</button>
+    </div>
+    <label>Payout Method</label>
+    <select id="wdMethod" class="field" onchange="toggleWdFields()">
+     <option value="upi">UPI ID (GPay / PhonePe / Paytm)</option>
+     <option value="bank">Bank Account Transfer (NEFT / IMPS)</option>
+    </select>
+    <div id="wdUpiBox"><label>UPI ID</label><input id="wdUpi" class="field" placeholder="yourname@okaxis"></div>
+    <div id="wdBankBox" class="hidden">
+     <label>Account Holder Name</label><input id="wdBankName" class="field" placeholder="Full name">
+     <label>Bank Account Number</label><input id="wdBankAcc" class="field" placeholder="Account number">
+     <label>IFSC Code</label><input id="wdBankIfsc" class="field" placeholder="e.g. SBIN0001234">
+    </div>
+    <button class="primary full" onclick="submitWithdrawal()">Withdraw Now (Min ₹100)</button>
+    <div id="wdStatus" class="result hidden"></div>
+   </div>
+   <div class="card"><h3>🧾 Withdrawal History</h3><div id="wdHistory" class="muted">No withdrawals requested yet.</div></div>
+   <div class="card"><h3>📊 Recent Earning &amp; Coin Activity</h3><div id="activity" class="muted">No activity yet.</div></div>
+  </section>
+
+  <section id="epp-games" class="epp-page">
+   <div class="eyebrow">3D PAWNS · 3D DICE · TAP TO MOVE · TOTAL 4 PAWNS</div>
+   <h2>🎮 Ludo &amp; Snake Ludo</h2>
+   <div class="card">
+    <h3>🎨 Custom 3D Pawn &amp; 3D Dice Color</h3>
+    <div class="row" style="margin-top:8px">
+     <div>
+      <label>3D Pawn Color</label>
+      <div class="color-bar" id="pawnSwatches">
+       <button class="swatch-btn" style="background:#e4434a" onclick="setCustomPawn('#e4434a')"></button>
+       <button class="swatch-btn" style="background:#2587df" onclick="setCustomPawn('#2587df')"></button>
+       <button class="swatch-btn" style="background:#f5bd26" onclick="setCustomPawn('#f5bd26')"></button>
+       <button class="swatch-btn" style="background:#48a653" onclick="setCustomPawn('#48a653')"></button>
+       <button class="swatch-btn" style="background:#a855f7" onclick="setCustomPawn('#a855f7')"></button>
+       <input type="color" id="customPawnPicker" value="#e4434a" onchange="setCustomPawn(this.value)">
+      </div>
+     </div>
+     <div>
+      <label>3D Dice Color</label>
+      <div class="color-bar" id="diceSwatches">
+       <button class="swatch-btn" style="background:#ffffff" onclick="setCustomDice('#ffffff','#1b1d24')"></button>
+       <button class="swatch-btn" style="background:#f5bd26" onclick="setCustomDice('#f5bd26','#1f1500')"></button>
+       <button class="swatch-btn" style="background:#181b24" onclick="setCustomDice('#181b24','#ffe18a')"></button>
+       <button class="swatch-btn" style="background:#e4434a" onclick="setCustomDice('#e4434a','#ffffff')"></button>
+       <button class="swatch-btn" style="background:#2587df" onclick="setCustomDice('#2587df','#ffffff')"></button>
+       <input type="color" id="customDicePicker" value="#ffffff" onchange="setCustomDice(this.value,contrastPip(this.value))">
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="grid">
+    <div class="tile"><div class="ico">🎲</div><h3>Ludo Game (Total 4 Pawns)</h3><p>Entry 🪙₹5 → Win ₹15<br>Entry 🪙₹20 → Win ₹50<br>Entry 🪙₹40 → Win ₹200</p><button class="primary" onclick="eppNavigate('epp-ludo')">Open Ludo</button></div>
+    <div class="tile"><div class="ico">🐍</div><h3>Ludo Snake Game (Total 4 Pawns)</h3><p>Entry 🪙₹5 → Win ₹15<br>Entry 🪙₹40 → Win ₹250<br>Entry 🪙₹100 → Win ₹400</p><button class="primary" onclick="eppNavigate('epp-snake')">Open Snake Ludo</button></div>
+   </div>
+  </section>
+
+  <section id="epp-ludo" class="epp-page">
+   <div class="gamehead"><h1>🎲 LUDO (TOTAL 4 PAWNS)</h1><div class="row muted" style="margin-top:6px"><span>3D Pawn &amp; Dice Movement · Tap to Move</span><span>Gold: 🪙 ₹<b class="gbal">250</b></span></div></div>
+   <div id="lLobby" class="card">
+    <h3>Select Ludo Entry &amp; Win Tier (Total 4 Pawns Each)</h3>
+    <p class="muted">Automatic movement is STOPPED — roll the 3D dice, then <b>tap the glowing 3D pawn</b> you want to move!</p>
+    <div class="tier-grid">
+     <div class="tier-card"><div class="muted">Starter Tier</div><b>Entry 🪙 ₹5</b><div>Win Game: <b style="color:#6bff9a">₹15</b></div><button class="primary full" onclick="lStart(4,5,15)">Play ₹5 → ₹15</button></div>
+     <div class="tier-card"><div class="muted">Pro Tier</div><b>Entry 🪙 ₹20</b><div>Win Game: <b style="color:#6bff9a">₹50</b></div><button class="primary full" onclick="lStart(4,20,50)">Play ₹20 → ₹50</button></div>
+     <div class="tier-card"><div class="muted">Champion Tier</div><b>Entry 🪙 ₹40</b><div>Win Game: <b style="color:#6bff9a">₹200</b></div><button class="primary full" onclick="lStart(4,40,200)">Play ₹40 → ₹200</button></div>
+    </div>
+   </div>
+   <div id="lGame" class="gamearea hidden">
+    <div class="row" style="margin-bottom:8px"><b id="lprize"></b><button class="secondary" onclick="lQuit()">✕ Quit</button></div>
+    <div class="playerchips" id="lchips"></div>
+    <div class="lboard"><div class="ludoboard" id="lb"></div><div class="lay"><div class="ctr" id="lctr"></div><div id="lslots"></div><div id="lpawns"></div></div></div>
+    <div class="msg" id="lmsg"></div>
+    <div class="actions"><button class="primary gamebtn" onclick="lRollBtn()">🎲 Roll 3D Dice</button><button class="secondary" id="lauto" onclick="lAuto()">Enemy dice: Auto</button></div>
+    <div class="actions"><button class="secondary snd" onclick="setOpt('s')">🔊 Sound on</button><button class="secondary vb" onclick="setOpt('v')">📳 Vibration on</button></div>
+   </div>
+  </section>
+
+  <section id="epp-snake" class="epp-page">
+   <div class="gamehead"><h1>🐍 SNAKE LUDO (TOTAL 4 PAWNS)</h1><div class="row muted" style="margin-top:6px"><span>Never Hidden · 3D Movement · Tap to Move</span><span>Gold: 🪙 ₹<b class="gbal">250</b></span></div></div>
+   <div id="sLobby" class="card">
+    <h3>Select Snake Ludo Entry &amp; Win Tier (Total 4 Pawns Each)</h3>
+    <p class="muted">All 4 pawns per player stay visible at all times (never hidden!). Roll the 3D dice, then <b>tap any glowing 3D pawn</b> to move!</p>
+    <div class="tier-grid">
+     <div class="tier-card"><div class="muted">Starter Tier</div><b>Entry 🪙 ₹5</b><div>Win Game: <b style="color:#6bff9a">₹15</b></div><button class="primary full" onclick="sStart(5,15)">Play ₹5 → ₹15</button></div>
+     <div class="tier-card"><div class="muted">Pro Tier</div><b>Entry 🪙 ₹40</b><div>Win Game: <b style="color:#6bff9a">₹250</b></div><button class="primary full" onclick="sStart(40,250)">Play ₹40 → ₹250</button></div>
+     <div class="tier-card"><div class="muted">Grand Tier</div><b>Entry 🪙 ₹100</b><div>Win Game: <b style="color:#6bff9a">₹400</b></div><button class="primary full" onclick="sStart(100,400)">Play ₹100 → ₹400</button></div>
+    </div>
+   </div>
+   <div id="sGame" class="gamearea hidden">
+    <div class="row" style="margin-bottom:8px"><b id="sprize">Win ₹15 🪙</b><button class="secondary" onclick="sQuit()">✕ Close</button></div>
+    <div class="snake-yard" id="syard"></div>
+    <div class="snakeboard" id="sb"></div>
+    <div class="playerchips" id="schips"></div>
+    <div class="msg" id="smsg"></div>
+    <div class="actions"><button class="primary gamebtn" onclick="sChip(0)">🎲 Roll 3D Dice</button><button class="secondary" id="sauto" onclick="sAuto()">Enemy dice: Auto</button></div>
+    <div class="actions"><button class="secondary snd" onclick="setOpt('s')">🔊 Sound on</button><button class="secondary vb" onclick="setOpt('v')">📳 Vibration on</button></div>
+   </div>
+  </section>
+ </main>
+
+ <nav class="epp-bottomnav" id="eppNav">
+  <button class="active" data-p="epp-home" onclick="eppNavigate('epp-home')"><span>⌂</span>Hub</button>
+  <button data-p="epp-games" onclick="eppNavigate('epp-games')"><span>🎮</span>Games</button>
+  <button data-p="epp-themes" onclick="eppNavigate('epp-themes')"><span>🎨</span>Themes</button>
+  <button data-p="epp-electricity" onclick="eppNavigate('epp-electricity')"><span>⚡</span>EB Bill</button>
+  <button data-p="epp-solar" onclick="eppNavigate('epp-solar')"><span>☀️</span>Solar</button>
+  <button data-p="epp-wallet" onclick="eppNavigate('epp-wallet')"><span>🪙</span>Wallet</button>
+ </nav>
+</section>
+
+<!-- =========================================================================
+     SHARED MODALS: GMAIL LOGIN, FORGOT PASSWORD, PROFILE, UPLOAD, COMMENTS, CALLS
+     ========================================================================= -->
+<!-- Gmail Account Picker Modal -->
+<div id="gmailModal" class="overlay-backdrop center hidden" onclick="if(event.target===this)closeGmailModal()">
+ <div class="modal-box">
+  <div class="row" style="margin-bottom:10px"><strong>Choose a Gmail account</strong><button class="icon-circle" onclick="closeGmailModal()">✕</button></div>
+  <p class="muted" style="margin:0 0 12px">to continue to <b>Energy</b></p>
+  <div class="convo-row" style="border:1px solid var(--line);margin-bottom:8px" onclick="completeGmailLogin('Muruga Nathan','muruga.nathan@gmail.com')">
+   <div class="convo-av" style="width:42px;height:42px;font-size:18px;background:var(--blue);color:#fff;font-weight:900">M</div>
+   <div><strong style="font-size:13.5px">Muruga Nathan</strong><div style="font-size:12px;color:var(--muted)">muruga.nathan@gmail.com</div></div>
+  </div>
+  <div class="convo-row" style="border:1px solid var(--line);margin-bottom:12px" onclick="completeGmailLogin('Energy Creator','energy.creator@gmail.com')">
+   <div class="convo-av" style="width:42px;height:42px;font-size:18px;background:var(--accent);color:#fff;font-weight:900">E</div>
+   <div><strong style="font-size:13.5px">Energy Creator</strong><div style="font-size:12px;color:var(--muted)">energy.creator@gmail.com</div></div>
+  </div>
+  <label>Or sign in with another Gmail address</label>
+  <input class="ig-input" id="customGmailInput" type="email" placeholder="yourname@gmail.com" style="margin:6px 0 10px">
+  <button class="primary-btn" onclick="submitCustomGmail()">Continue with Gmail</button>
+ </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotModal" class="overlay-backdrop center hidden" onclick="if(event.target===this)closeForgotModal()">
+ <div class="modal-box">
+  <div class="row" style="margin-bottom:8px"><strong>🔒 Trouble logging in?</strong><button class="icon-circle" onclick="closeForgotModal()">✕</button></div>
+  <p class="muted">Enter your email, phone number, or username and we'll send you a reset code immediately.</p>
+  <input class="ig-input" id="forgotContactInput" placeholder="Email, Phone, or Username" style="margin:8px 0">
+  <input class="ig-input" id="forgotNewPassInput" type="password" placeholder="Set new password" style="margin-bottom:10px">
+  <button class="primary-btn" onclick="submitPasswordReset()">Reset Password &amp; Log In</button>
+ </div>
+</div>
+
+<!-- Instagram Profile Quick Drawer -->
+<div id="profileDrawer" class="overlay-backdrop center hidden" onclick="if(event.target===this)closeProfileDrawer()">
+ <div class="modal-box" style="text-align:center">
+  <div class="row"><span class="eyebrow">ROYAL ACCOUNT &amp; APP SWITCHER</span><button class="icon-circle" onclick="closeProfileDrawer()">✕</button></div>
+  <div id="drawerHeroLogo" style="display:flex;justify-content:center;margin:10px auto 6px"></div>
+  <h3 id="drawerUserName" style="margin:0;color:var(--gold2)">Guest</h3>
+  <div class="muted" id="drawerUserMeta" style="margin-bottom:12px">@guest · 🪙 ₹250</div>
+  <div class="actions">
+   <button class="app-launch-pill eplus" style="flex:1;justify-content:center;padding:12px" onclick="closeProfileDrawer();openApp('eplus')">👑 Open E+ Reels &amp; Chat</button>
+   <button class="app-launch-pill eplusplus" style="flex:1;justify-content:center;padding:12px" onclick="closeProfileDrawer();openApp('eplusplus')">⚡ Open E++ Ludo v3</button>
+  </div>
+  <button class="secondary full" style="margin-top:12px;border-color:#ef4444;color:#fca5a5" onclick="closeProfileDrawer();logoutAll()">↪ Log Out to Royal Login</button>
+ </div>
+</div>
+
+<!-- Create Home Feed Post Modal -->
+<div id="createPostModal" class="overlay-backdrop center hidden" onclick="if(event.target===this)closeCreatePostModal()">
+ <div class="modal-box">
+  <div class="row" style="margin-bottom:10px"><strong>📸 New Instagram Feed Post</strong><button class="icon-circle" onclick="closeCreatePostModal()">✕</button></div>
+  <label>Upload Photo or Video (Optional)</label>
+  <input type="file" id="homePostFile" accept="image/*,video/*" class="field" onchange="previewHomePostFile(this)">
+  <div id="homePostPreview" class="hidden" style="margin-bottom:10px;border-radius:12px;overflow:hidden;max-height:170px"></div>
+  <label>Caption</label>
+  <textarea id="homePostCaption" class="field" rows="2" placeholder="Write a caption #EnergyApp #InstagramStyle..."></textarea>
+  <label>Song / Audio Tag</label>
+  <select id="homePostSong" class="field">
+   <option value="⚡ Golden Energy Beat — DJ Volt">⚡ Golden Energy Beat — DJ Volt</option>
+   <option value="☀️ Solar Sunrise Chill — Maya">☀️ Solar Sunrise Chill — Maya</option>
+   <option value="🎲 Midnight Ludo Groove — Sepdo">🎲 Midnight Ludo Groove — Sepdo</option>
+  </select>
+  <button class="primary-btn" onclick="publishHomePost()">Share to Home Feed</button>
+ </div>
+</div>
+
+<!-- Upload Reel / Story Modal (E+) -->
+<div id="uploadModal" class="overlay-backdrop center hidden" onclick="if(event.target===this)closeUploadModal()">
+ <div class="modal-box">
+  <div class="row" style="margin-bottom:10px"><strong>📤 Create Reel or Story (E+)</strong><button class="icon-circle" onclick="closeUploadModal()">✕</button></div>
+  <label>Publish To</label>
+  <select id="uploadTarget" class="field">
+   <option value="reel">🎬 Vertical Reels Feed (E+)</option>
+   <option value="story">✨ Your Story (24h)</option>
+  </select>
+  <label>Upload Video or Photo (Optional)</label>
+  <input type="file" id="uploadFileInput" accept="video/*,image/*" class="field" onchange="previewUploadMedia(this)">
+  <div id="uploadPreviewWrap" class="hidden" style="margin-bottom:10px;border-radius:12px;overflow:hidden;max-height:170px;border:1px solid var(--line)"></div>
+  <label>Caption &amp; Hashtags</label>
+  <textarea id="uploadCaptionInput" class="field" rows="2" placeholder="Write a catchy caption #EnergyReels #Vibes..."></textarea>
+  <label>Audio / Song Track</label>
+  <select id="uploadSongSelect" class="field">
+   <option value="⚡ Golden Energy Beat — DJ Volt">⚡ Golden Energy Beat — DJ Volt</option>
+   <option value="☀️ Solar Sunrise Chill — Maya">☀️ Solar Sunrise Chill — Maya</option>
+   <option value="🎲 Midnight Ludo Groove — Sepdo">🎲 Midnight Ludo Groove — Sepdo</option>
+   <option value="🌊 Neon Night Drive — Kairo">🌊 Neon Night Drive — Kairo</option>
+  </select>
+  <button class="primary-btn" onclick="publishCreation()">Publish Now</button>
+ </div>
+</div>
+
+<!-- Comments Sheet -->
+<div id="commentsSheet" class="overlay-backdrop hidden" onclick="if(event.target===this)closeComments()">
+ <div class="bottom-sheet">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)">
+   <strong id="commentsTitle">Comments</strong>
+   <button class="icon-circle" onclick="closeComments()">✕</button>
+  </div>
+  <div id="commentsBody" style="flex:1;overflow-y:auto;padding:10px 0"></div>
+  <div style="display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line)">
+   <input id="newCommentInput" class="composer-input" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')postComment()">
+   <button class="pill-btn" style="background:var(--gold);color:#181204;border:0;padding:9px 14px" onclick="postComment()">Post</button>
+  </div>
+ </div>
+</div>
+
+<!-- Share Sheet -->
+<div id="shareSheet" class="overlay-backdrop hidden" onclick="if(event.target===this)closeShareSheet()">
+ <div class="bottom-sheet">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)">
+   <strong>📤 Share to E+ Chat</strong>
+   <button class="icon-circle" onclick="closeShareSheet()">✕</button>
+  </div>
+  <div id="shareFriendsList" style="overflow-y:auto;padding:10px 0"></div>
+  <button class="primary-btn" onclick="copyCurrentReelLink()">🔗 Copy Link</button>
+ </div>
+</div>
+
+<!-- Royal Gold Chat Theme Sheet -->
+<div id="chatThemeSheet" class="overlay-backdrop hidden" onclick="if(event.target===this)closeChatThemeSheet()">
+ <div class="bottom-sheet">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)">
+   <div>
+    <strong style="color:var(--gold2)">👑 Royal Gold · 5K Free + 10K Premium Chat Themes</strong>
+    <div style="font-size:11.5px;color:var(--muted)" id="chatThemeTargetSub">Customize chat wallpaper &amp; bubbles</div>
+   </div>
+   <button class="icon-circle" onclick="closeChatThemeSheet()">✕</button>
+  </div>
+  <input class="search-box" id="chatThemeSearchInput" placeholder="🔍 Search 5K free &amp; 10K premium chat themes..." style="margin:8px 0 4px" oninput="renderChatThemeOptions('sheetChatThemeGrid',chatThemeScope)">
+  <div style="overflow-y:auto;padding:4px 0">
+   <div class="chat-theme-grid" id="sheetChatThemeGrid"></div>
+  </div>
+  <button class="pill-btn" style="justify-content:center;padding:10px;margin-top:6px" onclick="applyChatThemeToAll()">✨ Apply Selected Theme to All Chats</button>
+ </div>
+</div>
+
+<!-- 10K Premium Theme Subscription Checkout Modal -->
+<div id="premSubModal" class="overlay-backdrop center hidden" onclick="if(event.target===this)closePremSubModal()">
+ <div class="modal-box">
+  <div class="row" style="margin-bottom:8px">
+   <strong style="color:var(--gold2);font-size:16px">👑 10,000+ Premium Themes VIP</strong>
+   <button class="icon-circle" onclick="closePremSubModal()">✕</button>
+  </div>
+  <p class="muted" style="margin:0 0 10px">Choose your subscription plan to unlock all <b>10,000 Premium Themes</b> across App UI, Ludo/Snake Boards, and Direct Message Chats:</p>
+  <div id="premModalPlans" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"></div>
+  <div class="actions" style="margin-top:6px">
+   <button class="primary" onclick="confirmPremSubscription('wallet')">🪙 Pay with Gold Wallet (₹<span class="gbal">250</span>)</button>
+   <button class="secondary" onclick="confirmPremSubscription('upi')">⚡ Instant UPI / Card Activate</button>
+  </div>
+ </div>
+</div>
+
+<!-- Story Viewer -->
+<div id="storyViewer" class="story-viewer hidden">
+ <div class="story-bars" id="storyBars"></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;z-index:6;margin-bottom:8px">
+  <div style="display:flex;align-items:center;gap:9px">
+   <div class="reel-av" id="svAvatar">✨</div>
+   <div><strong id="svName" style="font-size:13.5px">Your Story</strong><div style="font-size:11px;color:var(--gold2)" id="svSong">🎵 Song</div></div>
+  </div>
+  <div style="display:flex;gap:6px">
+   <button class="pill-btn" onclick="closeStoryViewer();openUploadModal('story')">＋ Add</button>
+   <button class="icon-circle" onclick="closeStoryViewer()">✕</button>
+  </div>
+ </div>
+ <div class="story-body" id="svBody">
+  <div class="story-tap-left" onclick="stepStory(-1)"></div>
+  <div class="story-tap-right" onclick="stepStory(1)"></div>
+  <div id="svContent" style="z-index:2;width:100%"></div>
+ </div>
+ <div style="display:flex;gap:8px;margin-top:10px;z-index:6">
+  <input id="storyReplyInput" class="composer-input" placeholder="Send message to story..." onkeydown="if(event.key==='Enter')sendStoryReply()">
+  <button class="pill-btn" style="background:var(--gold);color:#181204;border:0;padding:9px 14px" onclick="sendStoryReply()">Send</button>
+ </div>
+</div>
+
+<!-- Audio & Video Call Overlay -->
+<div id="callOverlay" class="call-screen hidden">
+ <div class="call-header">
+  <div style="font-size:12px;font-weight:800;color:var(--gold2);letter-spacing:1px" id="callModeBadge">📹 INSTAGRAM VIDEO CALL</div>
+  <h2 style="margin:6px 0 2px;font-size:24px" id="callPeerName">Aarav</h2>
+  <div style="font-size:14px;color:#4ade80;font-weight:700" id="callStatusTimer">Ringing...</div>
+ </div>
+ <div class="call-stage">
+  <div class="call-avatar-pulse" id="callBigAvatar">☀️</div>
+  <div style="margin-top:16px;font-size:13px;color:var(--muted)" id="callSubtitle">End-to-end encrypted audio &amp; video</div>
+  <div id="selfPipBox" class="self-pip hidden">
+   <video id="selfVideoEl" autoplay playsinline muted class="hidden"></video>
+   <div id="selfFallbackCam" style="text-align:center;padding:8px">
+    <div style="font-size:32px">🤳</div>
+    <div style="font-size:10px;color:var(--muted);margin-top:4px">HD Avatar Cam</div>
+   </div>
+  </div>
+ </div>
+ <div class="call-controls">
+  <button class="call-ctrl-btn" id="btnMicToggle" onclick="toggleCallMic()">🎤</button>
+  <button class="call-ctrl-btn" id="btnCamToggle" onclick="toggleCallCam()">📷</button>
+  <button class="call-ctrl-btn" id="btnSpeakerToggle" onclick="toggleCallSpeaker()">🔊</button>
+  <button class="call-end-btn" onclick="hangupCall()">📵</button>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* =========================================================================
+   0. ROYAL CROWNED 'E' LIGHTNING EMBLEM GENERATOR (MATCHING 41637.png)
+   ========================================================================= */
+let _logoUid=0;
+function royalEnergyLogoSVG(size=44,badgeText=''){
+ const uid='rel_'+(++_logoUid);
+ return `<span class="royal-emblem-slot" style="width:${size}px;height:${size}px">
+  <svg width="${size}" height="${size}" viewBox="0 0 220 220" aria-label="Energy Royal Logo">
+   <defs>
+    <linearGradient id="${uid}_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+     <stop offset="0%" stop-color="#fff7cc"/>
+     <stop offset="30%" stop-color="#f5bd26"/>
+     <stop offset="68%" stop-color="#d48c14"/>
+     <stop offset="100%" stop-color="#fff0a8"/>
+    </linearGradient>
+    <linearGradient id="${uid}_metal" x1="15%" y1="5%" x2="85%" y2="95%">
+     <stop offset="0%" stop-color="#ffffff"/>
+     <stop offset="22%" stop-color="#ffe885"/>
+     <stop offset="55%" stop-color="#e59e16"/>
+     <stop offset="85%" stop-color="#8f5807"/>
+     <stop offset="100%" stop-color="#ffd966"/>
+    </linearGradient>
+    <linearGradient id="${uid}_swoosh" x1="0%" y1="100%" x2="100%" y2="0%">
+     <stop offset="0%" stop-color="#f5bd26" stop-opacity="0.1"/>
+     <stop offset="45%" stop-color="#fff4b8"/>
+     <stop offset="80%" stop-color="#f5bd26"/>
+     <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15"/>
+    </linearGradient>
+    <pattern id="${uid}_hex" width="14" height="12" patternUnits="userSpaceOnUse">
+     <path d="M3.5 0 L10.5 0 L14 6 L10.5 12 L3.5 12 L0 6 Z" fill="none" stroke="#f5bd26" stroke-opacity="0.16" stroke-width="0.9"/>
+    </pattern>
+   </defs>
+
+   <!-- Outer 24K Gold Ring & Dark Honeycomb Carbon Interior -->
+   <circle cx="110" cy="116" r="80" fill="#07080b" stroke="url(#${uid}_gold)" stroke-width="6"/>
+   <circle cx="110" cy="116" r="73" fill="url(#${uid}_hex)" stroke="#8f5807" stroke-width="1.5"/>
+
+   <!-- Left & Right Golden Laurel Wreath Branches -->
+   <g fill="url(#${uid}_gold)">
+    <path d="M40 162 C22 140, 18 110, 28 82 C26 105, 32 135, 48 156 Z"/>
+    <ellipse cx="26" cy="136" rx="5" ry="11" transform="rotate(-35 26 136)"/>
+    <ellipse cx="22" cy="116" rx="5" ry="11" transform="rotate(-18 22 116)"/>
+    <ellipse cx="24" cy="96" rx="5" ry="11" transform="rotate(6 24 96)"/>
+    <ellipse cx="32" cy="152" rx="5" ry="10" transform="rotate(-48 32 152)"/>
+
+    <path d="M180 162 C198 140, 202 110, 192 82 C194 105, 188 135, 172 156 Z"/>
+    <ellipse cx="194" cy="136" rx="5" ry="11" transform="rotate(35 194 136)"/>
+    <ellipse cx="198" cy="116" rx="5" ry="11" transform="rotate(18 198 116)"/>
+    <ellipse cx="196" cy="96" rx="5" ry="11" transform="rotate(-6 196 96)"/>
+    <ellipse cx="188" cy="152" rx="5" ry="10" transform="rotate(48 188 152)"/>
+   </g>
+
+   <!-- Tilted 3D Jeweled Royal Gold Crown on Top-Left -->
+   <g transform="translate(42,10) rotate(-17 45 35)">
+    <path d="M12 52 L8 22 L28 36 L45 14 L62 36 L82 22 L78 52 Z" fill="url(#${uid}_metal)" stroke="#5c3804" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="11" y="50" width="68" height="10" rx="3" fill="url(#${uid}_gold)" stroke="#5c3804" stroke-width="1.4"/>
+    <circle cx="8" cy="19" r="4.5" fill="#fff4b8" stroke="#8f5807" stroke-width="1.2"/>
+    <circle cx="45" cy="11" r="5.5" fill="#ffffff" stroke="#8f5807" stroke-width="1.3"/>
+    <circle cx="82" cy="19" r="4.5" fill="#fff4b8" stroke="#8f5807" stroke-width="1.2"/>
+    <!-- Crown Diamond Inlays -->
+    <polygon points="45,32 51,39 45,46 39,39" fill="#ffffff" stroke="#8f5807" stroke-width="1"/>
+    <polygon points="24,38 28,43 24,48 20,43" fill="#e0f2fe" stroke="#8f5807" stroke-width="0.9"/>
+    <polygon points="66,38 70,43 66,48 62,43" fill="#e0f2fe" stroke="#8f5807" stroke-width="0.9"/>
+   </g>
+
+   <!-- Metallic 3D 'E' & Diagonal Electric Lightning Bolt -->
+   <path d="M84 68 L174 68 L162 88 L104 88 L98 106 L154 106 L144 124 L92 124 L82 152 L156 152 L144 172 L56 172 Z" fill="url(#${uid}_metal)" stroke="#4a2c02" stroke-width="2" stroke-linejoin="round"/>
+   <!-- Razor Lightning Slash -->
+   <polygon points="116,74 66,134 102,134 62,188 134,116 98,116" fill="#fff9d6" stroke="#b67810" stroke-width="1.8" stroke-linejoin="round"/>
+
+   <!-- Glowing Golden Orbital Ring Swoosh -->
+   <path d="M36 144 C18 164, 58 178, 128 146 C188 118, 210 86, 186 74 C172 67, 152 72, 136 80" fill="none" stroke="url(#${uid}_swoosh)" stroke-width="4.5" stroke-linecap="round"/>
+   <circle cx="176" cy="76" r="4.5" fill="#ffffff"/>
+   <circle cx="176" cy="76" r="9" fill="#f5bd26" fill-opacity="0.4"/>
+  </svg>
+  ${badgeText?`<span class="royal-badge-tag">${badgeText}</span>`:''}
+ </span>`;
+}
+
+function mountRoyalLogos(){
+ if($('loginHeroLogo'))$('loginHeroLogo').innerHTML=royalEnergyLogoSVG(112,'ROYAL');
+ if($('homeHeaderLogo'))$('homeHeaderLogo').innerHTML=royalEnergyLogoSVG(34);
+ if($('launcherLogoEPlus'))$('launcherLogoEPlus').innerHTML=royalEnergyLogoSVG(48,'E+');
+ if($('launcherLogoEPlusPlus'))$('launcherLogoEPlusPlus').innerHTML=royalEnergyLogoSVG(48,'E++');
+ if($('eplusHeaderLogo'))$('eplusHeaderLogo').innerHTML=royalEnergyLogoSVG(32,'E+');
+ if($('eplusProfileLogo'))$('eplusProfileLogo').innerHTML=royalEnergyLogoSVG(84,'E+');
+ if($('eppHeaderLogo'))$('eppHeaderLogo').innerHTML=royalEnergyLogoSVG(32,'E++');
+ if($('drawerHeroLogo'))$('drawerHeroLogo').innerHTML=royalEnergyLogoSVG(82,'👑');
+}
+
+function toast(msg){
+ const t=$('toast');t.textContent=msg;t.classList.remove('hidden');
+ clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.add('hidden'),2400);
+}
+
+/* =========================================================================
+   1. INSTAGRAM-STYLE LOGIN & AUTHENTICATION FLOWS
+   ========================================================================= */
+let user=localStorage.enUser||'';
+let userSub=localStorage.enUserSub||'';
+let profileHandle=localStorage.rcHandle||'@energy.creator';
+let generatedOtp='123456';
+
+function switchAuthTab(tab){
+ const isPhone=tab==='phone';
+ $('tabAuthUser').classList.toggle('active',!isPhone);
+ $('tabAuthPhone').classList.toggle('active',isPhone);
+ $('authUserPanel').classList.toggle('hidden',isPhone);
+ $('authPhonePanel').classList.toggle('hidden',!isPhone);
+}
+
+function togglePasswordVisibility(){
+ const inp=$('loginPassInput'),btn=$('togglePassBtn');
+ const show=inp.type==='password';
+ inp.type=show?'text':'password';
+ btn.textContent=show?'Hide':'Show';
+}
+
+function handleUserLogin(){
+ const u=$('loginUserInput').value.trim();
+ const p=$('loginPassInput').value;
+ if(!u){toast('Enter your phone number, username, or email');return}
+ if(!p){toast('Enter your password or continue as Guest');return}
+ completeSignIn(u,u.includes('@')?u:'@'+u.toLowerCase().replace(/\s+/g,'.'));
+}
+
+function sendPhoneOtp(){
+ const raw=$('phoneNumberInput').value.replace(/\D/g,'');
+ if(raw.length<10){toast('Enter a valid 10-digit mobile number');return}
+ generatedOtp=String(Math.floor(100000+Math.random()*900000));
+ $('otpVerifyBox').classList.remove('hidden');
+ $('sendOtpBtn').textContent='Resend OTP';
+ $('otpHintText').textContent=`OTP sent to ${$('phoneCountryCode').value} ${raw} (Demo OTP: ${generatedOtp})`;
+ $('phoneOtpInput').value=generatedOtp;
+ toast('📲 OTP sent: '+generatedOtp);
+}
+
+function verifyPhoneOtp(){
+ const code=$('phoneOtpInput').value.trim();
+ const raw=$('phoneNumberInput').value.replace(/\D/g,'');
+ if(code.length<4){toast('Enter the 6-digit OTP');return}
+ const fullPhone=`${$('phoneCountryCode').value} ${raw}`;
+ completeSignIn(fullPhone,'@user_'+raw.slice(-4));
+}
+
+function openGmailModal(){$('gmailModal').classList.remove('hidden')}
+function closeGmailModal(){$('gmailModal').classList.add('hidden')}
+function completeGmailLogin(name,email){
+ closeGmailModal();
+ completeSignIn(name,email);
+}
+function submitCustomGmail(){
+ const em=$('customGmailInput').value.trim();
+ if(!em||!em.includes('@')){toast('Enter a valid Gmail address');return}
+ const nm=em.split('@')[0].replace(/[._]/g,' ');
+ completeGmailLogin(nm.charAt(0).toUpperCase()+nm.slice(1),em);
+}
+
+function openForgotModal(){$('forgotModal').classList.remove('hidden')}
+function closeForgotModal(){$('forgotModal').classList.add('hidden')}
+function submitPasswordReset(){
+ const who=$('forgotContactInput').value.trim();
+ if(!who){toast('Enter your email, phone, or username');return}
+ closeForgotModal();
+ toast('✅ Password updated! Signing in...');
+ completeSignIn(who,who.includes('@')?who:'@'+who.toLowerCase().replace(/\s+/g,'.'));
+}
+
+function loginAsGuest(){
+ completeSignIn('Guest Account','@guest.energy');
+}
+
+function completeSignIn(displayName,subHandle){
+ user=displayName;
+ userSub=subHandle;
+ profileHandle=subHandle.startsWith('@')?subHandle:'@'+subHandle.split('@')[0];
+ localStorage.enUser=user;
+ localStorage.enUserSub=userSub;
+ localStorage.rcHandle=profileHandle;
+ showScreen('screen-home');
+ syncAllUi();
+ toast('⚡ Welcome, '+user+'!');
+}
+
+function logoutAll(){
+ clearInterval(bgmTimer);
+ hangupCall();
+ user='';localStorage.removeItem('enUser');
+ showScreen('screen-login');
+ toast('Logged out');
+}
+
+/* =========================================================================
+   2. NAVIGATION BETWEEN LOGIN, INSTAGRAM HOME, E+, AND E++
+   ========================================================================= */
+function showScreen(screenId){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ $(screenId).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function goHome(){
+ clearInterval(bgmTimer);
+ showScreen('screen-home');
+ renderHomeStories();
+ renderHomeFeed();
+ syncAllUi();
+}
+
+function openApp(appKey,subRoute){
+ if(appKey==='eplus'){
+  clearInterval(bgmTimer);
+  showScreen('screen-eplus');
+  renderStories();
+  renderReels();
+  renderChatList();
+  epSwitchTab(subRoute||'reels');
+ }else if(appKey==='eplusplus'){
+  clearInterval(bgmTimer);
+  showScreen('screen-eplusplus');
+  applyAppTheme(appTheme);
+  applyCustomColors();
+  refresh();
+  if(subRoute)eppNavigate(subRoute);
+ }
+}
+
+function openProfileDrawer(){
+ $('drawerUserName').textContent=user||'Guest';
+ $('drawerUserMeta').textContent=`${userSub||profileHandle} · 🪙 ₹${goldCoins}`;
+ $('profileDrawer').classList.remove('hidden');
+}
+function closeProfileDrawer(){$('profileDrawer').classList.add('hidden')}
+
+/* =========================================================================
+   3. INSTAGRAM-STYLE HOME FEED & STORIES
+   ========================================================================= */
+let HOME_POSTS=JSON.parse(localStorage.igHomePosts||'null')||[
+ {
+  id:'hp1',user:'aarav.solar',badge:'☀️',loc:'Salem, Tamil Nadu',
+  song:'☀️ Solar Sunrise Chill — Maya',
+  grad:'linear-gradient(135deg,#f59e0b,#b45309,#111827)',emoji:'☀️⚡🔋',
+  caption:'3 kW rooftop solar hit 8.4 kWh today! Zero EB grid draw all afternoon.',
+  likes:248,liked:false,saved:false,
+  comments:[{u:'diya.plays',t:'Clean energy setup 🔥'}]
+ },
+ {
+  id:'hp2',user:'diya.plays',badge:'🎲',loc:'E++ Arena',
+  song:'🎲 Midnight Ludo Groove — Sepdo',
+  grad:'linear-gradient(135deg,#e11d48,#6d28d9,#090a0f)',emoji:'🎲👑🔥',
+  caption:'Won ₹200 Gold in 4-Pawn Ludo with custom ruby 3D pawns! Tap E++ to play.',
+  likes:512,liked:true,saved:true,
+  comments:[{u:'aarav.solar',t:'Let’s play a match next!'}]
+ },
+ {
+  id:'hp3',user:'maya.beats',badge:'🎧',loc:'E+ Reels Studio',
+  song:'⚡ Golden Energy Beat — DJ Volt',
+  grad:'linear-gradient(135deg,#059669,#1d4ed8,#090a0f)',emoji:'🎬🎵⚡',
+  caption:'New vertical Reels & HD Video Calling live inside E+! Tap E+ at the top.',
+  likes:389,liked:false,saved:false,
+  comments:[]
+ }
+];
+function saveHomePosts(){
+ localStorage.igHomePosts=JSON.stringify(HOME_POSTS.map(p=>p.mediaUrl&&p.mediaUrl.startsWith('blob:')?{...p,mediaUrl:'',mediaType:'card'}:p));
+}
+
+function renderHomeStories(){
+ const bar=$('homeStoriesBar');if(!bar)return;
+ bar.innerHTML=STORIES.map(s=>`
+  <div class="story-item" onclick="openStory('${s.id}')">
+   <div class="story-ring ${s.isMine?'mine':''} ${s.seen&&!s.isMine?'seen':''}">
+    <div class="story-inner">${s.mediaType==='image'&&s.mediaUrl?`<img src="${s.mediaUrl}" alt="">`:s.av}</div>
+    ${s.isMine?'<span class="story-plus" onclick="event.stopPropagation();openUploadModal(\'story\')">＋</span>':''}
+   </div>
+   <div class="story-name">${esc(s.user)}</div>
+  </div>
+ `).join('');
+}
+
+function renderHomeFeed(){
+ const box=$('homeFeedStream');if(!box)return;
+ box.innerHTML=HOME_POSTS.map(p=>`
+  <article class="ig-post">
+   <div class="ig-post-head">
+    <div class="ig-post-user">
+     <div class="ig-post-av"><span>${p.badge||'⚡'}</span></div>
+     <div>
+      <strong style="font-size:13.5px;display:block;color:var(--gold2)">${esc(p.user)}</strong>
+      <span style="font-size:11px;color:var(--muted)">${esc(p.loc||'Energy App')} · 🎵 ${esc(p.song)}</span>
+     </div>
+    </div>
+    <button class="pill-btn" style="padding:4px 9px;font-size:11px" onclick="playSongBeat('${esc(p.song)}',true)">▶ Audio</button>
+   </div>
+   <div class="ig-post-media" ondblclick="doubleTapHomePost('${p.id}')">
+    ${p.mediaType==='video'&&p.mediaUrl
+     ? `<video src="${p.mediaUrl}" controls loop playsinline muted></video>`
+     : p.mediaType==='image'&&p.mediaUrl
+      ? `<img src="${p.mediaUrl}" alt="">`
+      : `<div class="ig-post-poster" style="background:${p.grad}">
+          <div style="font-size:58px">${p.emoji||'⚡'}</div>
+          <div style="font-size:16px;font-weight:850;max-width:340px;line-height:1.4">${esc(p.caption)}</div>
+         </div>`
+    }
+    <div class="big-heart" id="hbh_${p.id}">❤️</div>
+   </div>
+   <div class="ig-post-actions">
+    <div class="ig-act-group">
+     <button class="ig-act-btn" onclick="toggleHomeLike('${p.id}')">${p.liked?'❤️':'🤍'}</button>
+     <button class="ig-act-btn" onclick="openHomePostComment('${p.id}')">💬</button>
+     <button class="ig-act-btn" onclick="shareHomePost('${p.id}')">📤</button>
+    </div>
+    <button class="ig-act-btn" onclick="toggleHomeSave('${p.id}')">${p.saved?'🔖':'📑'}</button>
+   </div>
+   <div class="ig-post-body">
+    <div style="font-weight:850;margin-bottom:3px">${p.likes.toLocaleString()} likes</div>
+    <div><strong>${esc(p.user)}</strong> ${esc(p.caption)}</div>
+    <div style="color:var(--muted);font-size:12px;margin-top:4px;cursor:pointer" onclick="openHomePostComment('${p.id}')">
+     ${p.comments.length?`View all ${p.comments.length} comments (${esc(p.comments[p.comments.length-1].u)}: ${esc(p.comments[p.comments.length-1].t)})`:'Add a comment...'}
+    </div>
+   </div>
+  </article>
+ `).join('');
+}
+
+function toggleHomeLike(id){
+ const p=HOME_POSTS.find(x=>x.id===id);if(!p)return;
+ p.liked=!p.liked;p.likes+=p.liked?1:-1;
+ if(p.liked)playSongBeat(p.song,true);
+ saveHomePosts();renderHomeFeed();
+}
+function doubleTapHomePost(id){
+ const p=HOME_POSTS.find(x=>x.id===id);if(!p)return;
+ if(!p.liked){p.liked=true;p.likes++;saveHomePosts();renderHomeFeed()}
+ const bh=$('hbh_'+id);
+ if(bh){bh.classList.remove('burst');void bh.offsetWidth;bh.classList.add('burst')}
+ playSongBeat(p.song,true);
+}
+function toggleHomeSave(id){
+ const p=HOME_POSTS.find(x=>x.id===id);if(!p)return;
+ p.saved=!p.saved;saveHomePosts();renderHomeFeed();
+ toast(p.saved?'🔖 Post saved':'Removed from saved');
+}
+function shareHomePost(id){
+ const p=HOME_POSTS.find(x=>x.id===id);if(!p)return;
+ try{
+  const ta=document.createElement('textarea');ta.value=`${p.user}: "${p.caption}" — Energy App`;
+  document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+ }catch(e){}
+ toast('📤 Post link copied!');
+}
+
+let homePostMediaUrl='',homePostMediaType='';
+function openCreatePostModal(){
+ homePostMediaUrl='';homePostMediaType='';
+ $('homePostFile').value='';$('homePostCaption').value='';
+ $('homePostPreview').innerHTML='';$('homePostPreview').classList.add('hidden');
+ $('createPostModal').classList.remove('hidden');
+}
+function closeCreatePostModal(){$('createPostModal').classList.add('hidden')}
+function previewHomePostFile(inp){
+ const f=inp.files&&inp.files[0];if(!f)return;
+ homePostMediaUrl=URL.createObjectURL(f);
+ homePostMediaType=f.type.startsWith('video/')?'video':'image';
+ const box=$('homePostPreview');box.classList.remove('hidden');
+ box.innerHTML=homePostMediaType==='video'
+  ? `<video src="${homePostMediaUrl}" muted controls style="width:100%;max-height:165px;object-fit:cover"></video>`
+  : `<img src="${homePostMediaUrl}" style="width:100%;max-height:165px;object-fit:cover">`;
+}
+function publishHomePost(){
+ const cap=$('homePostCaption').value.trim()||'Shared on Energy Home ⚡';
+ const song=$('homePostSong').value;
+ HOME_POSTS.unshift({
+  id:'hp_'+Date.now(),user:profileHandle.replace('@',''),badge:'⚡',loc:'Energy Home',song,
+  grad:'linear-gradient(135deg,#2563eb,#db2777,#090a0f)',emoji:'📸⚡✨',
+  caption:cap,likes:1,liked:true,saved:false,comments:[],
+  mediaType:homePostMediaUrl?homePostMediaType:'card',mediaUrl:homePostMediaUrl
+ });
+ saveHomePosts();closeCreatePostModal();renderHomeFeed();
+ toast('📸 Posted to Instagram Home Feed!');
+}
+
+function openHomePostComment(id){
+ commentReelId='HOME:'+id;
+ const p=HOME_POSTS.find(x=>x.id===id);if(!p)return;
+ $('commentsTitle').textContent=`Comments (${p.comments.length})`;
+ $('commentsBody').innerHTML=p.comments.length
+  ? p.comments.map(c=>`<div style="padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px"><strong style="color:var(--gold2)">${esc(c.u)}</strong> ${esc(c.t)}</div>`).join('')
+  : `<p style="color:var(--muted);text-align:center;padding:24px 0">No comments yet.</p>`;
+ $('commentsSheet').classList.remove('hidden');
+}
+
+/* =========================================================================
+   4. E+ ENGINE (energy_reels_chat_instagram_style_reels_dm_calls)
+   ========================================================================= */
+let audioCtx=null,isMuted=false,bgmTimer=null,activeReelId='r1';
+function playSongBeat(songName,singleCue=false){
+ if(isMuted)return;
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const seed=[...String(songName)].reduce((a,c)=>a+c.charCodeAt(0),0);
+  const scale=[261.6,293.7,329.6,392.0,440.0,523.3];
+  const step=(seed+Math.floor(Math.random()*4))%scale.length;
+  const freq=scale[step];
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=singleCue?'triangle':'sine';
+  o.frequency.setValueAtTime(freq,audioCtx.currentTime);
+  g.gain.setValueAtTime(0.035,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0008,audioCtx.currentTime+0.26);
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start();o.stop(audioCtx.currentTime+0.27);
+ }catch(e){}
+}
+function startReelAudioLoop(songName){
+ clearInterval(bgmTimer);
+ if(isMuted)return;
+ playSongBeat(songName,true);
+ bgmTimer=setInterval(()=>playSongBeat(songName,false),680);
+}
+function toggleReelMute(){
+ isMuted=!isMuted;
+ document.querySelectorAll('.sound-toggle').forEach(b=>b.textContent=isMuted?'🔇':'🔊');
+ document.querySelectorAll('.vinyl-disc').forEach(d=>d.classList.toggle('paused',isMuted));
+ if(isMuted)clearInterval(bgmTimer);
+ else{const cur=REELS.find(r=>r.id===activeReelId)||REELS[0];if(cur)startReelAudioLoop(cur.song)}
+ toast(isMuted?'🔇 Reels muted':'🔊 Reels audio on');
+}
+
+let STORIES=JSON.parse(localStorage.rcStories||'null')||[
+ {id:'st_me',user:'Your Story',av:'⚡',isMine:true,seen:false,text:'Tap + to add your photo or vibe story!',song:'⚡ Golden Energy Beat — DJ Volt',grad:'linear-gradient(145deg,#3b2667,#111827)',mediaType:'card',mediaUrl:''},
+ {id:'st_1',user:'Aarav',av:'☀️',isMine:false,seen:false,text:'Morning solar rooftop hit 9.2 kWh! Clean energy all week ☀️⚡',song:'☀️ Solar Sunrise Chill — Maya',grad:'linear-gradient(145deg,#92400e,#1e1b18)',mediaType:'card',mediaUrl:''},
+ {id:'st_2',user:'Diya',av:'🎲',isMine:false,seen:false,text:'Back-to-back Ludo wins tonight! Who wants a rematch?',song:'🎲 Midnight Ludo Groove — Sepdo',grad:'linear-gradient(145deg,#831843,#18181b)',mediaType:'card',mediaUrl:''},
+ {id:'st_3',user:'Kiran',av:'🌊',isMine:false,seen:false,text:'Late night synthwave & editing new Reels 🎬✨',song:'🌊 Neon Night Drive — Kairo',grad:'linear-gradient(145deg,#065f46,#0f172a)',mediaType:'card',mediaUrl:''}
+];
+
+let REELS=JSON.parse(localStorage.rcReels||'null')||[
+ {id:'r1',user:'@aarav.solar',av:'☀️',following:false,caption:'Golden hour solar panels powering the whole studio! ⚡☀️ #CleanEnergy #SolarLife',song:'☀️ Solar Sunrise Chill — Maya',grad:'radial-gradient(circle at 30% 25%,#f59e0b,#b45309 45%,#090d16 92%)',emoji:'☀️⚡🔋',likes:1240,liked:false,saved:false,shares:84,comments:[{u:'@diya.plays',t:'That sunset glow is unreal 🔥'}]},
+ {id:'r2',user:'@diya.plays',av:'🎲',following:true,caption:'When you roll triple sixes right before the finish line 😂🎲 #Reels #GamingVibes',song:'🎲 Midnight Ludo Groove — Sepdo',grad:'radial-gradient(circle at 70% 25%,#ec4899,#6d28d9 48%,#090a12 92%)',emoji:'🎲👑🔥',likes:3890,liked:true,saved:true,shares:210,comments:[{u:'@aarav.solar',t:'No way that actually happened 💀'}]},
+ {id:'r3',user:'@kiran.vfx',av:'🌊',following:false,caption:'Midnight neon drive through Salem with custom synth beats 🚗💨 #NightDrive #Neon',song:'🌊 Neon Night Drive — Kairo',grad:'radial-gradient(circle at 50% 20%,#06b6d4,#1d4ed8 48%,#05070e 92%)',emoji:'🌃🚗🎶',likes:945,liked:false,saved:false,shares:41,comments:[]},
+ {id:'r4',user:'@maya.beats',av:'🎧',following:false,caption:'New lo-fi & golden energy drop out now! Double tap if you feel the bass 🎵⚡',song:'⚡ Golden Energy Beat — DJ Volt',grad:'radial-gradient(circle at 35% 30%,#10b981,#047857 45%,#070b12 92%)',emoji:'🎧🎹⚡',likes:2150,liked:false,saved:false,shares:129,comments:[{u:'@maya.beats',t:'Drop a ⚡ in the comments!'}]}
+];
+
+let CHATS=JSON.parse(localStorage.rcChats||'null')||[
+ {id:'c1',name:'Aarav',handle:'@aarav.solar',av:'☀️',online:true,unread:2,messages:[{id:'m1',from:'them',text:'Yo! Did you watch my new solar reel?',time:'8:40 PM',liked:false},{id:'m2',from:'them',text:'Hop on a quick video call whenever you are free 📹',time:'8:41 PM',liked:true}]},
+ {id:'c2',name:'Diya',handle:'@diya.plays',av:'🎲',online:true,unread:0,messages:[{id:'m3',from:'me',text:'That Ludo comeback reel was legendary 😂',time:'7:15 PM',liked:true},{id:'m4',from:'them',text:'Haha thanks! Send me your next reel when you post it 🙌',time:'7:18 PM',liked:false}]},
+ {id:'c3',name:'Kiran',handle:'@kiran.vfx',av:'🌊',online:true,unread:0,messages:[{id:'m5',from:'them',text:'Check out the Neon Night Drive track on Reels!',time:'Yesterday',liked:false}]},
+ {id:'c4',name:'Maya',handle:'@maya.beats',av:'🎧',online:false,unread:0,messages:[{id:'m6',from:'them',text:'Thanks for saving my audio track 🎵',time:'Mon',liked:false}]}
+];
+
+function saveAll(){
+ localStorage.rcReels=JSON.stringify(REELS.map(r=>r.mediaUrl&&r.mediaUrl.startsWith('blob:')?{...r,mediaUrl:'',mediaType:'card'}:r));
+ localStorage.rcStories=JSON.stringify(STORIES.map(s=>s.mediaUrl&&s.mediaUrl.startsWith('blob:')?{...s,mediaUrl:'',mediaType:'card'}:s));
+ localStorage.rcChats=JSON.stringify(CHATS);
+ localStorage.rcHandle=profileHandle;
+ updateBadges();
+}
+
+function updateBadges(){
+ const unread=CHATS.reduce((a,c)=>a+(c.unread||0),0);
+ ['headerUnreadBadge','navUnreadBadge','homeDmBadge'].forEach(id=>{
+  const el=$(id);if(!el)return;
+  el.textContent=unread;
+  el.classList.toggle('hidden',unread===0);
+ });
+ if($('statReelsCount'))$('statReelsCount').textContent=REELS.length;
+ if($('statSavedCount'))$('statSavedCount').textContent=REELS.filter(r=>r.saved).length;
+ if($('profDisplayName'))$('profDisplayName').textContent=profileHandle;
+}
+
+function epSwitchTab(tab){
+ document.querySelectorAll('#screen-eplus .tab-view').forEach(v=>v.classList.remove('active'));
+ $('view-'+tab).classList.add('active');
+ document.querySelectorAll('#screen-eplus .nav-btn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ if(tab==='reels'){const cur=REELS.find(r=>r.id===activeReelId)||REELS[0];if(cur)startReelAudioLoop(cur.song)}
+ else clearInterval(bgmTimer);
+ if(tab==='chat')renderChatList();
+ if(tab==='saved')renderSavedGrid();
+ if(tab==='profile')renderChatThemeOptions('profileChatThemeGrid','global');
+ updateBadges();
+}
+
+function renderStories(){
+ const bar=$('storiesBar');if(!bar)return;
+ bar.innerHTML=STORIES.map(s=>`
+  <div class="story-item" onclick="openStory('${s.id}')">
+   <div class="story-ring ${s.isMine?'mine':''} ${s.seen&&!s.isMine?'seen':''}">
+    <div class="story-inner">${s.mediaType==='image'&&s.mediaUrl?`<img src="${s.mediaUrl}" alt="">`:s.av}</div>
+    ${s.isMine?'<span class="story-plus" onclick="event.stopPropagation();openUploadModal(\'story\')">＋</span>':''}
+   </div>
+   <div class="story-name">${esc(s.user)}</div>
+  </div>
+ `).join('');
+}
+
+let svIdx=0,svTimer=null,svPct=0;
+function openStory(id){
+ svIdx=Math.max(0,STORIES.findIndex(s=>s.id===id));
+ $('storyViewer').classList.remove('hidden');
+ clearInterval(bgmTimer);
+ renderStorySlide();
+}
+function closeStoryViewer(){clearInterval(svTimer);$('storyViewer').classList.add('hidden')}
+function renderStorySlide(){
+ clearInterval(svTimer);
+ const s=STORIES[svIdx];if(!s)return closeStoryViewer();
+ s.seen=true;saveAll();renderStories();renderHomeStories();
+ $('storyBars').innerHTML=STORIES.map((_,i)=>`<div class="story-bar-seg"><div class="story-bar-fill" id="sbFill_${i}" style="width:${i<svIdx?'100%':'0%'}"></div></div>`).join('');
+ $('svAvatar').textContent=s.av;$('svName').textContent=s.user;$('svSong').textContent='🎵 '+s.song;
+ const body=$('svBody');body.style.background=s.grad||'linear-gradient(145deg,#252a40,#0c0e14)';
+ if(s.mediaType==='video'&&s.mediaUrl)$('svContent').innerHTML=`<video src="${s.mediaUrl}" autoplay loop playsinline style="width:100%;max-height:360px;border-radius:14px"></video><p style="font-weight:800;margin-top:10px">${esc(s.text)}</p>`;
+ else if(s.mediaType==='image'&&s.mediaUrl)$('svContent').innerHTML=`<img src="${s.mediaUrl}" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px"><p style="font-weight:800;margin-top:10px">${esc(s.text)}</p>`;
+ else $('svContent').innerHTML=`<div style="font-size:62px;margin-bottom:14px">${s.av}</div><div style="font-size:20px;font-weight:850;line-height:1.45">${esc(s.text)}</div>`;
+ playSongBeat(s.song,true);svPct=0;
+ svTimer=setInterval(()=>{svPct+=2;const bar=$('sbFill_'+svIdx);if(bar)bar.style.width=Math.min(100,svPct)+'%';if(svPct>=100)stepStory(1)},90);
+}
+function stepStory(dir){const next=svIdx+dir;if(next<0)svIdx=0;else if(next>=STORIES.length)return closeStoryViewer();else svIdx=next;renderStorySlide()}
+function sendStoryReply(){
+ const inp=$('storyReplyInput'),txt=inp.value.trim();if(!txt)return;
+ const s=STORIES[svIdx];inp.value='';closeStoryViewer();
+ const targetChat=CHATS.find(c=>c.name.toLowerCase()===s.user.toLowerCase())||CHATS[0];
+ targetChat.messages.push({id:'m_'+Date.now(),from:'me',text:`Replied to ${s.user}'s story: "${txt}"`,time:nowTime(),liked:false});
+ saveAll();toast('💬 Story reply sent to '+targetChat.name);openApp('eplus','chat');openChatThread(targetChat.id);
+}
+
+let reelObserver=null;
+function renderReels(){
+ const scroller=$('reelsScroller');if(!scroller)return;
+ scroller.innerHTML=REELS.map(r=>`
+  <article class="reel-slide" data-reel-id="${r.id}" ondblclick="doubleTapReel('${r.id}')">
+   ${r.mediaType==='video'&&r.mediaUrl
+    ? `<video class="reel-media" src="${r.mediaUrl}" loop playsinline muted autoplay></video>`
+    : r.mediaType==='image'&&r.mediaUrl
+     ? `<img class="reel-media" src="${r.mediaUrl}" alt="">`
+     : `<div class="reel-canvas-bg" style="background:${r.grad}"></div>
+        <div style="position:relative;z-index:2;text-align:center;padding:24px">
+         <div style="font-size:74px;margin-bottom:14px">${r.emoji||'🎬⚡'}</div>
+         <div style="font-size:19px;font-weight:900;max-width:340px;line-height:1.4">${esc(r.caption)}</div>
+        </div>`
+   }
+   <div class="reel-gradient-mask"></div>
+   <div class="reel-top-hud">
+    <div class="reel-tag-pill">🎬 E+ Reels · For You</div>
+    <button class="sound-toggle" onclick="event.stopPropagation();toggleReelMute()">${isMuted?'🔇':'🔊'}</button>
+   </div>
+   <div class="big-heart" id="bh_${r.id}">❤️</div>
+   <div class="reel-bottom-hud">
+    <div class="reel-meta">
+     <div class="reel-author-row">
+      <div class="reel-av">${r.av}</div>
+      <strong style="font-size:14.5px">${esc(r.user)}</strong>
+      <button class="follow-btn ${r.following?'following':''}" onclick="event.stopPropagation();toggleFollow('${r.id}')">${r.following?'Following':'Follow'}</button>
+     </div>
+     <div class="reel-caption">${esc(r.caption)}</div>
+     <div class="song-ticker" onclick="event.stopPropagation();playSongBeat('${esc(r.song)}',true)"><span>🎵</span><div class="song-marquee">${esc(r.song)}</div></div>
+    </div>
+    <div class="reel-actions" onclick="event.stopPropagation()">
+     <div class="rail-item"><button class="rail-btn ${r.liked?'liked':''}" onclick="toggleReelLike('${r.id}')">${r.liked?'❤️':'🤍'}</button><span class="rail-count">${fmtCount(r.likes)}</span></div>
+     <div class="rail-item"><button class="rail-btn" onclick="openComments('${r.id}')">💬</button><span class="rail-count">${r.comments.length}</span></div>
+     <div class="rail-item"><button class="rail-btn" onclick="openShareSheet('${r.id}')">📤</button><span class="rail-count">${fmtCount(r.shares||0)}</span></div>
+     <div class="rail-item"><button class="rail-btn ${r.saved?'saved':''}" onclick="toggleReelSave('${r.id}')">${r.saved?'🔖':'📑'}</button><span class="rail-count">Save</span></div>
+     <div class="vinyl-disc ${isMuted?'paused':''}" onclick="toggleReelMute()">🎵</div>
+    </div>
+   </div>
+  </article>
+ `).join('');
+ setupReelSnapObserver();
+}
+function fmtCount(n){return n>=1000?(n/1000).toFixed(1)+'K':String(n)}
+function setupReelSnapObserver(){
+ if(reelObserver)reelObserver.disconnect();
+ const scroller=$('reelsScroller');if(!scroller)return;
+ reelObserver=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+   const slide=en.target,vid=slide.querySelector('video');
+   if(en.isIntersecting&&en.intersectionRatio>=0.65){
+    activeReelId=slide.dataset.reelId;
+    const r=REELS.find(x=>x.id===activeReelId);
+    if(r&&$('screen-eplus').classList.contains('active'))startReelAudioLoop(r.song);
+    if(vid){vid.muted=isMuted;vid.play().catch(()=>{})}
+   }else if(vid)vid.pause();
+  });
+ },{root:scroller,threshold:[0.65]});
+ scroller.querySelectorAll('.reel-slide').forEach(s=>reelObserver.observe(s));
+}
+function toggleReelLike(id){const r=REELS.find(x=>x.id===id);if(!r)return;r.liked=!r.liked;r.likes+=r.liked?1:-1;if(r.liked)playSongBeat(r.song,true);saveAll();renderReels()}
+function doubleTapReel(id){
+ const r=REELS.find(x=>x.id===id);if(!r)return;
+ if(!r.liked){r.liked=true;r.likes++;saveAll();renderReels()}
+ const bh=$('bh_'+id);if(bh){bh.classList.remove('burst');void bh.offsetWidth;bh.classList.add('burst')}
+ playSongBeat(r.song,true);
+}
+function toggleFollow(id){const r=REELS.find(x=>x.id===id);if(!r)return;r.following=!r.following;saveAll();renderReels();toast(r.following?'Following '+r.user:'Unfollowed '+r.user)}
+function toggleReelSave(id){const r=REELS.find(x=>x.id===id);if(!r)return;r.saved=!r.saved;saveAll();renderReels();toast(r.saved?'🔖 Saved to collection':'Removed from Saved')}
+
+let commentReelId=null;
+function openComments(id){
+ commentReelId=id;
+ const r=REELS.find(x=>x.id===id);if(!r)return;
+ $('commentsTitle').textContent=`Comments (${r.comments.length})`;
+ $('commentsBody').innerHTML=r.comments.length
+  ? r.comments.map(c=>`<div style="padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px"><strong style="color:var(--gold2)">${esc(c.u)}</strong> ${esc(c.t)}</div>`).join('')
+  : `<p style="color:var(--muted);text-align:center;padding:24px 0">No comments yet. Start the conversation!</p>`;
+ $('commentsSheet').classList.remove('hidden');
+}
+function closeComments(){$('commentsSheet').classList.add('hidden');commentReelId=null}
+function postComment(){
+ const inp=$('newCommentInput'),txt=inp.value.trim();if(!txt||!commentReelId)return;
+ if(commentReelId.startsWith('HOME:')){
+  const hpId=commentReelId.slice(5),p=HOME_POSTS.find(x=>x.id===hpId);if(!p)return;
+  p.comments.push({u:profileHandle.replace('@',''),t:txt});
+  inp.value='';saveHomePosts();renderHomeFeed();openHomePostComment(hpId);return;
+ }
+ const r=REELS.find(x=>x.id===commentReelId);if(!r)return;
+ r.comments.push({u:profileHandle,t:txt});
+ inp.value='';saveAll();renderReels();openComments(commentReelId);
+}
+
+let shareReelId=null;
+function openShareSheet(id){
+ shareReelId=id;
+ $('shareFriendsList').innerHTML=CHATS.map(c=>`
+  <div class="convo-row" onclick="sendReelToChat('${c.id}')">
+   <div class="convo-av" style="width:42px;height:42px;font-size:20px">${c.av}</div>
+   <div style="flex:1"><strong>${esc(c.name)}</strong><div style="font-size:11.5px;color:var(--muted)">${esc(c.handle)}</div></div>
+   <span class="pill-btn" style="background:var(--blue);border:0;color:#fff">Send</span>
+  </div>
+ `).join('');
+ $('shareSheet').classList.remove('hidden');
+}
+function closeShareSheet(){$('shareSheet').classList.add('hidden');shareReelId=null}
+function sendReelToChat(chatId){
+ const r=REELS.find(x=>x.id===shareReelId),c=CHATS.find(x=>x.id===chatId);if(!r||!c)return;
+ r.shares=(r.shares||0)+1;
+ c.messages.push({id:'m_'+Date.now(),from:'me',time:nowTime(),liked:false,sharedReel:{id:r.id,user:r.user,caption:r.caption,song:r.song,emoji:r.emoji}});
+ saveAll();renderReels();closeShareSheet();toast('📤 Reel sent to '+c.name);openChatThread(c.id);
+}
+function copyCurrentReelLink(){
+ const r=REELS.find(x=>x.id===shareReelId);if(!r)return;
+ r.shares=(r.shares||0)+1;
+ try{const ta=document.createElement('textarea');ta.value=`Watch ${r.user}'s Reel on E+: "${r.caption}"`;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}catch(e){}
+ saveAll();renderReels();closeShareSheet();toast('🔗 Link copied!');
+}
+
+let pendingUploadUrl='',pendingUploadKind='';
+function openUploadModal(target='reel'){
+ pendingUploadUrl='';pendingUploadKind='';
+ $('uploadTarget').value=target;$('uploadFileInput').value='';$('uploadCaptionInput').value='';
+ $('uploadPreviewWrap').innerHTML='';$('uploadPreviewWrap').classList.add('hidden');
+ $('uploadModal').classList.remove('hidden');
+}
+function closeUploadModal(){$('uploadModal').classList.add('hidden')}
+function previewUploadMedia(inp){
+ const f=inp.files&&inp.files[0];if(!f)return;
+ pendingUploadUrl=URL.createObjectURL(f);pendingUploadKind=f.type.startsWith('video/')?'video':'image';
+ const w=$('uploadPreviewWrap');w.classList.remove('hidden');
+ w.innerHTML=pendingUploadKind==='video'?`<video src="${pendingUploadUrl}" muted controls style="width:100%;max-height:165px;object-fit:cover"></video>`:`<img src="${pendingUploadUrl}" style="width:100%;max-height:165px;object-fit:cover">`;
+}
+function publishCreation(){
+ const target=$('uploadTarget').value,cap=$('uploadCaptionInput').value.trim()||'Fresh vibes on E+ ⚡',song=$('uploadSongSelect').value;
+ const mType=pendingUploadUrl?pendingUploadKind:'card',mUrl=pendingUploadUrl||'';
+ if(target==='story'){
+  const mine=STORIES.find(s=>s.isMine);
+  if(mine){mine.text=cap;mine.song=song;mine.mediaType=mType;mine.mediaUrl=mUrl;mine.grad='linear-gradient(145deg,#4c1d95,#be123c,#090a0f)'}
+  saveAll();renderStories();renderHomeStories();closeUploadModal();toast('✨ Added to Your Story!');openStory('st_me');return;
+ }
+ const newReel={id:'r_'+Date.now(),user:profileHandle,av:'⚡',following:true,caption:cap,song,grad:'radial-gradient(circle at 35% 25%,#f59e0b,#db2777 48%,#090a0f 94%)',emoji:'🎬⚡🔥',likes:1,liked:true,saved:false,shares:0,comments:[],mediaType:mType,mediaUrl:mUrl};
+ REELS.unshift(newReel);activeReelId=newReel.id;saveAll();closeUploadModal();
+ openApp('eplus','reels');renderReels();$('reelsScroller').scrollTop=0;toast('🎬 Reel published live!');
+}
+
+let activeChatId=null;
+let globalChatThemeId=localStorage.enGlobalChatTheme||'royal-gold-crown';
+let chatThemeScope='thread';
+
+const ROYAL_CHAT_THEMES=[
+ {
+  id:'royal-gold-crown',
+  name:'👑 Royal Gold Crown',
+  sub:'24K Gold Bubbles · Honeycomb Carbon',
+  wallpaper:'radial-gradient(circle at 50% 18%,rgba(245,189,38,.20),transparent 58%),radial-gradient(circle at 12px 12px,rgba(245,189,38,.09) 1.5px,transparent 1.6px),linear-gradient(180deg,#090a0f,#050507)',
+  wallpaperSize:'100% 100%,22px 22px,100% 100%',
+  outBg:'linear-gradient(135deg,#ffe594 0%,#f5bd26 52%,#b87b12 100%)',
+  outText:'#1a1203',
+  outBorder:'rgba(255,242,178,.65)',
+  inBg:'rgba(22,25,35,.94)',
+  inText:'#fbfaf5',
+  inBorder:'rgba(245,189,38,.42)',
+  accent:'#ffe18a'
+ },
+ {
+  id:'obsidian-carbon-gold',
+  name:'⚡ Obsidian Carbon Gold',
+  sub:'Matte Obsidian · 24K Gold Trim',
+  wallpaper:'radial-gradient(circle at 85% 15%,rgba(245,189,38,.12),transparent 48%),repeating-linear-gradient(45deg,rgba(245,189,38,.03) 0 2px,transparent 2px 10px),#060608',
+  wallpaperSize:'100% 100%,auto,auto',
+  outBg:'linear-gradient(135deg,#262114,#141318)',
+  outText:'#ffe89e',
+  outBorder:'#f5bd26',
+  inBg:'#0f1117',
+  inText:'#e5e7eb',
+  inBorder:'rgba(245,189,38,.26)',
+  accent:'#f5bd26'
+ },
+ {
+  id:'imperial-sapphire-gold',
+  name:'💎 Imperial Sapphire & Gold',
+  sub:'Royal Navy · Sapphire-Gold Gradient',
+  wallpaper:'radial-gradient(circle at 50% 12%,rgba(56,189,248,.22),transparent 55%),radial-gradient(circle at 14px 14px,rgba(245,189,38,.07) 1.4px,transparent 1.5px),#070e22',
+  wallpaperSize:'100% 100%,24px 24px,auto',
+  outBg:'linear-gradient(135deg,#38bdf8 0%,#1d4ed8 58%,#d97706 100%)',
+  outText:'#ffffff',
+  outBorder:'rgba(255,232,148,.6)',
+  inBg:'rgba(15,25,52,.94)',
+  inText:'#f1f5f9',
+  inBorder:'rgba(245,189,38,.38)',
+  accent:'#93c5fd'
+ },
+ {
+  id:'crimson-royale-gold',
+  name:'🌹 Crimson Royale Gold',
+  sub:'Velvet Burgundy · Ruby-Gold Bubbles',
+  wallpaper:'radial-gradient(circle at 50% 15%,rgba(244,63,94,.22),transparent 55%),radial-gradient(circle at 14px 14px,rgba(245,189,38,.07) 1.4px,transparent 1.5px),#16070d',
+  wallpaperSize:'100% 100%,24px 24px,auto',
+  outBg:'linear-gradient(135deg,#fb7185 0%,#be123c 55%,#d97706 100%)',
+  outText:'#fff8f6',
+  outBorder:'rgba(255,232,148,.6)',
+  inBg:'rgba(36,13,22,.94)',
+  inText:'#ffe4e6',
+  inBorder:'rgba(245,189,38,.38)',
+  accent:'#fda4af'
+ },
+ {
+  id:'emerald-crown-gold',
+  name:'🌿 Emerald Crown Gold',
+  sub:'Deep Emerald · Emerald-Gold Trim',
+  wallpaper:'radial-gradient(circle at 50% 15%,rgba(16,185,129,.22),transparent 55%),radial-gradient(circle at 14px 14px,rgba(245,189,38,.07) 1.4px,transparent 1.5px),#06140f',
+  wallpaperSize:'100% 100%,24px 24px,auto',
+  outBg:'linear-gradient(135deg,#34d399 0%,#047857 56%,#d97706 100%)',
+  outText:'#ffffff',
+  outBorder:'rgba(255,232,148,.6)',
+  inBg:'rgba(12,34,26,.94)',
+  inText:'#ecfdf5',
+  inBorder:'rgba(245,189,38,.38)',
+  accent:'#6ee7b7'
+ },
+ {
+  id:'starlight-24k-gold',
+  name:'✨ 24K Starlight Gold',
+  sub:'Champagne Glow · Warm Amber Aura',
+  wallpaper:'radial-gradient(circle at 50% 0%,rgba(255,236,153,.28),rgba(245,189,38,.10) 45%,#0b0905 85%)',
+  wallpaperSize:'100% 100%',
+  outBg:'linear-gradient(135deg,#fff7cc 0%,#fcd34d 48%,#d97706 100%)',
+  outText:'#1c1202',
+  outBorder:'#ffffff',
+  inBg:'rgba(34,26,12,.92)',
+  inText:'#fef3c7',
+  inBorder:'rgba(252,211,77,.48)',
+  accent:'#fde68a'
+ }
+];
+
+function getChatThemeObj(themeId){
+ const found=ROYAL_CHAT_THEMES.find(t=>t.id===themeId);
+ if(found)return found;
+ if(String(themeId).startsWith('free5k_')){
+  const idx=Math.max(0,Math.min(4999,parseInt(String(themeId).slice(7),10)||0));
+  const t=getFree5kTheme(idx);
+  return {
+   id:t.id,
+   name:'✨ '+t.name,
+   sub:t.cat+' · Free #'+(idx+1),
+   isPremium:false,
+   wallpaper:`radial-gradient(circle at 50% 15%,${t.gold}33,transparent 58%),radial-gradient(circle at 12px 12px,${t.gold}14 1.4px,transparent 1.5px),${t.bg}`,
+   wallpaperSize:'100% 100%,22px 22px,auto',
+   outBg:`linear-gradient(135deg,${lightenHex(t.gold,0.45)} 0%,${t.gold} 52%,${darkenHex(t.gold,0.55)} 100%)`,
+   outText:contrastPip(t.gold),
+   outBorder:lightenHex(t.gold,0.6),
+   inBg:t.surf,
+   inText:t.text,
+   inBorder:t.gold+'66',
+   accent:lightenHex(t.gold,0.45)
+  };
+ }
+ if(String(themeId).startsWith('prem10k_')){
+  const idx=Math.max(0,Math.min(9999,parseInt(String(themeId).slice(8),10)||0));
+  const t=getPrem10kTheme(idx);
+  return {
+   id:t.id,
+   name:'👑 '+t.name,
+   sub:t.cat+' · Premium #'+(idx+1),
+   isPremium:true,
+   wallpaper:`radial-gradient(circle at 25% 15%,${t.gold}42,transparent 55%),radial-gradient(circle at 80% 85%,${lightenHex(t.gold,0.3)}28,transparent 55%),radial-gradient(circle at 12px 12px,${t.gold}1a 1.4px,transparent 1.5px),${t.bg}`,
+   wallpaperSize:'100% 100%,100% 100%,20px 20px,auto',
+   outBg:`linear-gradient(135deg,${lightenHex(t.gold,0.55)} 0%,${t.gold} 50%,${darkenHex(t.gold,0.48)} 100%)`,
+   outText:contrastPip(t.gold),
+   outBorder:'#fff7cc',
+   inBg:t.surf,
+   inText:t.text,
+   inBorder:t.gold,
+   accent:lightenHex(t.gold,0.5)
+  };
+ }
+ return ROYAL_CHAT_THEMES[0];
+}
+
+function applyChatThemeStyles(chatObj){
+ const box=$('threadMessages');if(!box)return;
+ const tid=(chatObj&&chatObj.themeId)||globalChatThemeId||'royal-gold-crown';
+ const th=getChatThemeObj(tid);
+ box.style.background=th.wallpaper;
+ box.style.backgroundSize=th.wallpaperSize||'100% 100%';
+ box.style.setProperty('--chat-out-bg',th.outBg);
+ box.style.setProperty('--chat-out-text',th.outText);
+ box.style.setProperty('--chat-out-border',th.outBorder);
+ box.style.setProperty('--chat-in-bg',th.inBg);
+ box.style.setProperty('--chat-in-text',th.inText);
+ box.style.setProperty('--chat-in-border',th.inBorder);
+ box.style.setProperty('--chat-accent',th.accent);
+}
+
+function renderChatThemeOptions(containerId,scope){
+ const grid=$(containerId);if(!grid)return;
+ const activeChat=CHATS.find(x=>x.id===activeChatId);
+ const currentId=(scope==='thread'&&activeChat)?(activeChat.themeId||globalChatThemeId):globalChatThemeId;
+ if($('globalChatThemeLabel'))$('globalChatThemeLabel').textContent=getChatThemeObj(globalChatThemeId).name;
+ const q=(containerId==='sheetChatThemeGrid'&&$('chatThemeSearchInput'))?$('chatThemeSearchInput').value.trim().toLowerCase():'';
+ let list=[...ROYAL_CHAT_THEMES];
+ for(let i=0;i<(q?45:12);i++){
+  const idx=q?((i*83)%5000):(i*310);
+  list.push(getChatThemeObj('free5k_'+idx));
+ }
+ for(let i=0;i<(q?45:12);i++){
+  const idx=q?((i*173)%10000):(i*620);
+  list.push(getChatThemeObj('prem10k_'+idx));
+ }
+ if(q)list=list.filter(th=>th.name.toLowerCase().includes(q)||th.sub.toLowerCase().includes(q));
+ const vipActive=hasActivePremSub();
+ grid.innerHTML=list.slice(0,26).map(th=>{
+  const locked=th.isPremium&&!vipActive;
+  return `<button type="button" class="chat-theme-opt ${th.id===currentId?'active':''}" onclick="selectRoyalChatTheme('${th.id}','${scope}')">
+   <div class="chat-theme-swatch" style="background:${th.wallpaper};background-size:${th.wallpaperSize||'cover'}">
+    <span class="swatch-pill-in" style="background:${th.inBg};border:1px solid ${th.inBorder}"></span>
+    <span class="swatch-pill-out" style="background:${th.outBg};border:1px solid ${th.outBorder}"></span>
+   </div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+    <strong style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gold2)">${esc(th.name)}</strong>
+    ${th.isPremium?`<span class="prem-badge">${locked?'🔒 VIP':'👑 VIP'}</span>`:''}
+   </div>
+   <span style="font-size:10.5px;color:var(--muted);display:block;margin-top:2px">${esc(th.sub)}</span>
+  </button>`;
+ }).join('');
+}
+
+function openChatThemeSheet(scope='thread'){
+ chatThemeScope=scope;
+ const c=CHATS.find(x=>x.id===activeChatId);
+ $('chatThemeTargetSub').textContent=(scope==='thread'&&c)?`Theme for ${c.name}`:'Default theme for all chats';
+ renderChatThemeOptions('sheetChatThemeGrid',scope);
+ $('chatThemeSheet').classList.remove('hidden');
+}
+function closeChatThemeSheet(){$('chatThemeSheet').classList.add('hidden')}
+
+function selectRoyalChatTheme(themeId,scope){
+ if(String(themeId).startsWith('prem10k_')&&!hasActivePremSub()){
+  openPremSubModal('month');
+  toast('👑 Subscribe to unlock 10,000+ Premium Themes!');
+  return;
+ }
+ const th=getChatThemeObj(themeId);
+ if(scope==='thread'&&activeChatId){
+  const c=CHATS.find(x=>x.id===activeChatId);
+  if(c){
+   c.themeId=themeId;
+   c.messages.push({id:'sys_'+Date.now(),system:true,text:`${th.name} chat theme applied`,time:nowTime()});
+   saveAll();
+   applyChatThemeStyles(c);
+   renderThreadMessages();
+  }
+ }else{
+  globalChatThemeId=themeId;
+  localStorage.enGlobalChatTheme=themeId;
+  if(activeChatId){
+   const c=CHATS.find(x=>x.id===activeChatId);
+   if(c&&!c.themeId)applyChatThemeStyles(c);
+  }
+ }
+ renderChatThemeOptions('sheetChatThemeGrid',scope);
+ renderChatThemeOptions('profileChatThemeGrid','global');
+ playSongBeat(th.name,true);
+ toast('🎨 Chat theme: '+th.name);
+}
+
+function applyChatThemeToAll(){
+ const c=CHATS.find(x=>x.id===activeChatId);
+ const chosenId=(chatThemeScope==='thread'&&c&&c.themeId)?c.themeId:globalChatThemeId;
+ const th=getChatThemeObj(chosenId);
+ globalChatThemeId=chosenId;
+ localStorage.enGlobalChatTheme=chosenId;
+ CHATS.forEach(chat=>{chat.themeId=chosenId});
+ saveAll();
+ if(c){applyChatThemeStyles(c);renderThreadMessages()}
+ renderChatThemeOptions('sheetChatThemeGrid',chatThemeScope);
+ renderChatThemeOptions('profileChatThemeGrid','global');
+ closeChatThemeSheet();
+ toast('✨ '+th.name+' applied to all chats!');
+}
+
+function nowTime(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function renderChatList(){
+ const q=($('chatSearch')?.value||'').trim().toLowerCase();
+ $('onlineFriendsRow').innerHTML=CHATS.filter(c=>c.online).map(c=>`<div class="online-friend" onclick="openChatThread('${c.id}')"><div class="online-av-wrap">${c.av}<span class="green-dot"></span></div><div style="font-size:11.5px;font-weight:700">${esc(c.name)}</div></div>`).join('');
+ const filtered=CHATS.filter(c=>!q||c.name.toLowerCase().includes(q)||c.handle.toLowerCase().includes(q)||c.messages.some(m=>(m.text||'').toLowerCase().includes(q)));
+ $('convoList').innerHTML=filtered.map(c=>{
+  const last=c.messages[c.messages.length-1];
+  const preview=last?(last.sharedReel?'🎬 Shared a Reel':last.text):'Tap to start chatting';
+  return `<div class="convo-row" onclick="openChatThread('${c.id}')"><div class="convo-av">${c.av}${c.online?'<span class="green-dot"></span>':''}</div><div class="convo-info"><div class="convo-top"><strong style="font-size:14px">${esc(c.name)}</strong><span style="font-size:11px;color:var(--muted)">${last?last.time:''}</span></div><div class="convo-sub ${c.unread?'unread':''}">${esc(preview)}</div></div>${c.unread?`<span class="badge-dot" style="position:static">${c.unread}</span>`:''}</div>`;
+ }).join('');
+}
+function openChatThread(id){
+ activeChatId=id;const c=CHATS.find(x=>x.id===id);if(!c)return;
+ c.unread=0;saveAll();renderChatList();epSwitchTab('chat');
+ $('threadAv').textContent=c.av;$('threadName').textContent=`${c.name} (${c.handle})`;
+ $('threadStatus').textContent=c.online?'● Active now':'Last seen recently';
+ $('chatThreadPane').classList.remove('hidden');
+ applyChatThemeStyles(c);
+ renderThreadMessages();
+}
+function closeChatThread(){activeChatId=null;$('chatThreadPane').classList.add('hidden');renderChatList()}
+function renderThreadMessages(){
+ const c=CHATS.find(x=>x.id===activeChatId),box=$('threadMessages');if(!c||!box)return;
+ applyChatThemeStyles(c);
+ box.innerHTML=c.messages.map(m=>m.system
+  ? `<div class="msg-system-pill">${esc(m.text)}</div>`
+  : `<div class="msg-group ${m.from}">${m.sharedReel?`<div class="msg-shared-reel" onclick="jumpToReel('${m.sharedReel.id}')"><div style="font-size:11px;color:var(--gold2);font-weight:800;margin-bottom:4px">🎬 REEL · ${esc(m.sharedReel.user)}</div><div style="font-size:26px;margin:4px 0">${m.sharedReel.emoji||'🎬'}</div><div style="font-size:12.5px;font-weight:700">${esc(m.sharedReel.caption)}</div></div>`:`<div class="msg-bubble" ondblclick="toggleMsgHeart('${m.id}')">${esc(m.text)}${m.liked?'<span class="msg-heart-tag">❤️</span>':''}</div>`}<div class="msg-meta">${m.time}</div></div>`).join('');
+ box.scrollTop=box.scrollHeight;
+}
+function toggleMsgHeart(msgId){const c=CHATS.find(x=>x.id===activeChatId);if(!c)return;const m=c.messages.find(x=>x.id===msgId);if(!m)return;m.liked=!m.liked;saveAll();renderThreadMessages()}
+function sendMessage(customText){
+ const inp=$('msgInput'),txt=(customText!==undefined?customText:inp.value).trim();if(!txt||!activeChatId)return;
+ const c=CHATS.find(x=>x.id===activeChatId);if(!c)return;
+ c.messages.push({id:'m_'+Date.now(),from:'me',text:txt,time:nowTime(),liked:false});
+ if(customText===undefined)inp.value='';
+ saveAll();renderThreadMessages();
+ const box=$('threadMessages'),typingEl=document.createElement('div');
+ typingEl.className='msg-group them';typingEl.innerHTML='<div class="typing-dots"><i></i><i></i><i></i></div>';
+ box.appendChild(typingEl);box.scrollTop=box.scrollHeight;
+ setTimeout(()=>{
+  typingEl.remove();
+  const replies=['Sounds awesome! Let’s hop on a quick video call 📹','Love that energy ⚡🔥','Haha facts! Did you check the latest Reels feed?','Ready for Ludo in E++ whenever you are 🙌'];
+  c.messages.push({id:'m_'+(Date.now()+1),from:'them',text:txt.toLowerCase().includes('call')?'Tap 📞 Audio or 📹 Video at the top to start!':replies[Math.floor(Math.random()*replies.length)],time:nowTime(),liked:false});
+  saveAll();renderThreadMessages();
+ },900);
+}
+function sendQuickPhoto(){sendMessage('📸 Sent a photo snapshot [HD]');toast('🖼️ Photo sent')}
+function toggleVoiceNote(){sendMessage('🎙️ Voice message (0:06) ▶ ılıılıılıılı');toast('🎙️ Voice note sent')}
+function jumpToReel(reelId){closeChatThread();epSwitchTab('reels');const idx=REELS.findIndex(r=>r.id===reelId);if(idx>=0)$('reelsScroller').scrollTop=idx*$('reelsScroller').clientHeight}
+
+let callState={active:false,mode:'video',peer:null,sec:0,timer:null,stream:null,micMuted:false,camOff:false,speakerOn:true};
+function quickVideoCall(){const target=CHATS.find(c=>c.id===activeChatId)||CHATS[0];openChatThread(target.id);initiateCall('video')}
+async function initiateCall(mode){
+ const peer=CHATS.find(c=>c.id===activeChatId)||CHATS[0];
+ callState={active:true,mode,peer,sec:0,timer:null,stream:null,micMuted:false,camOff:false,speakerOn:true};
+ clearInterval(bgmTimer);
+ $('callOverlay').classList.remove('hidden');
+ $('callModeBadge').textContent=mode==='video'?'📹 INSTAGRAM VIDEO CALL':'📞 INSTAGRAM AUDIO CALL';
+ $('callPeerName').textContent=peer.name;$('callBigAvatar').textContent=peer.av;$('callStatusTimer').textContent='Ringing...';
+ $('callSubtitle').textContent=mode==='video'?'HD Video · Connecting camera...':'Crystal Voice · End-to-end encrypted';
+ $('selfPipBox').classList.toggle('hidden',mode!=='video');
+ $('btnCamToggle').classList.toggle('hidden',mode!=='video');
+ $('btnMicToggle').classList.remove('off');$('btnCamToggle').classList.remove('off');$('btnSpeakerToggle').classList.remove('off');
+ if(mode==='video'&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+   callState.stream=stream;$('selfVideoEl').srcObject=stream;$('selfVideoEl').classList.remove('hidden');$('selfFallbackCam').classList.add('hidden');
+  }catch(e){$('selfVideoEl').classList.add('hidden');$('selfFallbackCam').classList.remove('hidden')}
+ }
+ setTimeout(()=>{
+  if(!callState.active)return;
+  $('callSubtitle').textContent=mode==='video'?'Connected · Live Video':'Connected · Live Voice';
+  callState.timer=setInterval(()=>{callState.sec++;const m=String(Math.floor(callState.sec/60)).padStart(2,'0'),s=String(callState.sec%60).padStart(2,'0');$('callStatusTimer').textContent=`${m}:${s}`},1000);
+ },1200);
+}
+function toggleCallMic(){callState.micMuted=!callState.micMuted;if(callState.stream)callState.stream.getAudioTracks().forEach(t=>t.enabled=!callState.micMuted);$('btnMicToggle').classList.toggle('off',callState.micMuted);$('btnMicToggle').textContent=callState.micMuted?'🔇':'🎤'}
+function toggleCallCam(){callState.camOff=!callState.camOff;if(callState.stream)callState.stream.getVideoTracks().forEach(t=>t.enabled=!callState.camOff);$('btnCamToggle').classList.toggle('off',callState.camOff);$('selfVideoEl').classList.toggle('hidden',callState.camOff||!callState.stream);$('selfFallbackCam').classList.toggle('hidden',!callState.camOff&&!!callState.stream)}
+function toggleCallSpeaker(){callState.speakerOn=!callState.speakerOn;$('btnSpeakerToggle').classList.toggle('off',!callState.speakerOn)}
+function hangupCall(){
+ clearInterval(callState.timer);
+ if(callState.stream){callState.stream.getTracks().forEach(t=>t.stop());callState.stream=null}
+ $('selfVideoEl').srcObject=null;$('callOverlay').classList.add('hidden');
+ if(callState.active&&callState.peer){
+  const m=String(Math.floor(callState.sec/60)).padStart(2,'0'),s=String(callState.sec%60).padStart(2,'0');
+  callState.peer.messages.push({id:'m_'+Date.now(),from:'me',text:`${callState.mode==='video'?'📹 Video':'📞 Audio'} call · ${m}:${s}`,time:nowTime(),liked:false});
+  saveAll();if(activeChatId===callState.peer.id)renderThreadMessages();toast('Call ended ('+m+':'+s+')');
+ }
+ callState.active=false;
+}
+function renderSavedGrid(){
+ const grid=$('savedGrid');if(!grid)return;
+ const saved=REELS.filter(r=>r.saved);
+ grid.innerHTML=saved.length
+  ? saved.map(r=>`<div class="saved-tile" onclick="jumpToReel('${r.id}')"><div class="saved-tile-bg" style="background:${r.grad}"><span style="font-size:11px;font-weight:800;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:99px;align-self:flex-start">${esc(r.user)}</span><div style="font-size:40px;text-align:center">${r.emoji||'🎬'}</div><div style="font-size:11.5px;font-weight:750">${esc(r.caption.slice(0,48))}...</div></div></div>`).join('')
+  : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">No saved reels yet. Tap 🔖 on any Reel to save it here!</div>`;
+}
+function saveProfileName(){let val=$('editHandleInput').value.trim();if(!val)return;if(!val.startsWith('@'))val='@'+val;profileHandle=val;saveAll();toast('✅ Handle updated to '+profileHandle)}
+
+/* =========================================================================
+   5. E++ ENGINE (Energy_App_With_Ludo_v3 — Full Ludo, Snake Ludo, Themes, EB, Solar, Wallet)
+   ========================================================================= */
+let coins=+(localStorage.enCoins||100);
+let goldCoins=+(localStorage.enGoldCoins||250);
+let dailyN=+(localStorage.enDailyN||0);
+let lastDaily=localStorage.enLastDaily||'';
+let games=+(localStorage.enGames||0);
+let wins=+(localStorage.enWins||0);
+let activity=JSON.parse(localStorage.enActivity||'[]');
+let withdrawals=JSON.parse(localStorage.enWithdrawals||'[]');
+let earned=+(localStorage.enEarned||0);
+let spent=+(localStorage.enSpent||0);
+let totalWithdrawn=+(localStorage.enWithdrawn||0);
+let SND=1,VIB=1;
+
+let customPawnColor=localStorage.enPawnColor||'#e4434a';
+let customDiceBg=localStorage.enDiceBg||'#ffffff';
+let customDicePip=localStorage.enDicePip||'#1b1d24';
+let appTheme=JSON.parse(localStorage.enAppTheme||'null')||{id:'gold',name:'Royal Crown Gold',bg:'#050507',surf:'#0e1016',gold:'#f5bd26',text:'#fbfaf5',rad:18};
+
+const APP_THEMES=[
+ {id:'gold',name:'Royal Crown Gold',cat:'Royal Gold',bg:'#050507',surf:'#0e1016',gold:'#f5bd26',text:'#fbfaf5',rad:18},
+ {id:'royal',name:'Royal Sapphire',cat:'Luxury Dark',bg:'#070d1f',surf:'#101a38',gold:'#4da6ff',text:'#f2f6ff',rad:18},
+ {id:'crimson',name:'Crimson Royale',cat:'Luxury Dark',bg:'#14080c',surf:'#241018',gold:'#ff4d6d',text:'#fff5f7',rad:18},
+ {id:'emerald',name:'Emerald Mint',cat:'Nature',bg:'#08140f',surf:'#11261d',gold:'#38d98a',text:'#f0fff7',rad:18},
+ {id:'amoled',name:'Obsidian AMOLED',cat:'Luxury Dark',bg:'#000000',surf:'#121214',gold:'#ffd166',text:'#ffffff',rad:14},
+ {id:'daylight',name:'Daylight Clean',cat:'Daylight',bg:'#f3f4f8',surf:'#ffffff',gold:'#d97706',text:'#111827',rad:16}
+];
+
+/* =========================================================================
+   5,000 FREE + 10,000 PREMIUM THEMES CATALOG & VIP SUBSCRIPTION PLANS
+   ========================================================================= */
+const PREM_PLANS=[
+ {id:'week',name:'Weekly VIP Pass',price:199,days:7,label:'₹199 / Week',desc:'7 Days · Unlock all 10,000 Premium Themes'},
+ {id:'month',name:'Monthly Royal VIP',price:499,days:30,label:'₹499 / Month',desc:'30 Days · 10K Premium Themes + Chat Wallpapers'},
+ {id:'year',name:'Yearly Crown Pass',price:1999,days:365,label:'₹1,999 / Year',desc:'365 Days · Full 10K Library + Priority Drops'}
+];
+let premSub=JSON.parse(localStorage.enPremThemeSub||'null');
+let selectedPlanId='month';
+
+function hasActivePremSub(){
+ return !!(premSub&&premSub.expiresAt>Date.now());
+}
+function updatePremSubBadge(){
+ const active=hasActivePremSub();
+ const badge=$('vipSubStatusBadge'),desc=$('vipSubStatusDesc');
+ if(badge){
+  badge.textContent=active?`✅ ${premSub.name.toUpperCase()} ACTIVE`:'🔒 LOCKED · VIP';
+ }
+ if(desc){
+  desc.innerHTML=active
+   ? `Active Plan: <b>${esc(premSub.name)} (${esc(premSub.label)})</b> · Valid until <b>${new Date(premSub.expiresAt).toLocaleDateString()}</b>. All <b>10,000 Premium Themes</b> unlocked!`
+   : `Unlock all <b>10,000 exclusive 24K Royal Gold, Holographic, 3D Animated &amp; Ultra-Luxury App + Chat Themes</b> (Week ₹199 · Month ₹499 · Year ₹1,999).`;
+ }
+}
+function openPremSubModal(planId='month'){
+ selectedPlanId=planId||'month';
+ renderPremModalPlans();
+ $('premSubModal').classList.remove('hidden');
+}
+function closePremSubModal(){$('premSubModal').classList.add('hidden')}
+function selectPremModalPlan(planId){
+ selectedPlanId=planId;
+ renderPremModalPlans();
+}
+function renderPremModalPlans(){
+ const box=$('premModalPlans');if(!box)return;
+ box.innerHTML=PREM_PLANS.map(pl=>`
+  <div class="convo-row" style="border:1.5px solid ${pl.id===selectedPlanId?'var(--gold)':'var(--line)'};background:${pl.id===selectedPlanId?'rgba(245,189,38,.12)':'var(--surface2)'}" onclick="selectPremModalPlan('${pl.id}')">
+   <div style="font-size:22px">${pl.id===selectedPlanId?'👑':'✨'}</div>
+   <div style="flex:1">
+    <strong style="color:var(--gold2);font-size:13.5px">${esc(pl.name)} — ${esc(pl.label)}</strong>
+    <div style="font-size:11.5px;color:var(--muted)">${esc(pl.desc)}</div>
+   </div>
+   <b style="color:var(--gold2);font-size:15px">₹${pl.price}</b>
+  </div>
+ `).join('');
+}
+function confirmPremSubscription(payMode){
+ const pl=PREM_PLANS.find(x=>x.id===selectedPlanId)||PREM_PLANS[1];
+ if(payMode==='wallet'){
+  if(goldCoins<pl.price){
+   toast(`⚠️ Need 🪙₹${pl.price} in Wallet (or tap Instant UPI / Card Activate)`);
+   return;
+  }
+  goldCoins-=pl.price;
+  spent+=pl.price;
+  activity.unshift(`10K Premium Themes (${pl.label}) −₹${pl.price} 🪙`);
+  persist();
+ }else{
+  activity.unshift(`10K Premium Themes VIP (${pl.label}) Activated`);
+  persist();
+ }
+ premSub={
+  planId:pl.id,
+  name:pl.name,
+  label:pl.label,
+  price:pl.price,
+  expiresAt:Date.now()+pl.days*86400000
+ };
+ localStorage.enPremThemeSub=JSON.stringify(premSub);
+ closePremSubModal();
+ updatePremSubBadge();
+ renderThemePresets();
+ renderChatThemeOptions('sheetChatThemeGrid',chatThemeScope);
+ renderChatThemeOptions('profileChatThemeGrid','global');
+ beep(660,.18);
+ toast(`👑 ${pl.name} (${pl.label}) Unlocked 10,000 Premium Themes!`);
+}
+
+const T5K_CATS=['All (15,000)','👑 10K Premium','🆓 5K Free','Royal Gold','Luxury Dark','Cyber Neon','Nature & Solar','Velvet Rose','Oceanic','Daylight'];
+const T5K_ADJ=['Imperial','24K','Astral','Obsidian','Velvet','Solar','Celestial','Phantom','Aurora','Diamond','Sovereign','Crimson','Emerald','Sapphire','Nebula','Golden','Midnight','Mystic','Radiant','Apex','Grand','Eclipse','Zenith','Nova','Regal'];
+const T5K_NOUN=['Crown','Edition','Aura','Horizon','Pulse','Vibe','Mirage','Onyx','Crest','Lotus','Forge','Spark','Breeze','Velour','Prism','Echo','Legacy','Dusk','Dawn','Orbit','Gleam','Throne','Wave','Summit','Luxe'];
+const T5K_STYLES=['I','II','III','Pro','Max','Ultra','Lite','Plus'];
+const T5K_BASES=[
+ {cat:'Royal Gold',bg:'#060608',surf:'#111218',text:'#fbfaf5',hMin:36,hMax:52,s:92,l:56},
+ {cat:'Luxury Dark',bg:'#08090e',surf:'#131622',text:'#f8fafc',hMin:210,hMax:285,s:85,l:62},
+ {cat:'Cyber Neon',bg:'#05040a',surf:'#100d1f',text:'#fdf4ff',hMin:285,hMax:345,s:96,l:60},
+ {cat:'Nature & Solar',bg:'#06110d',surf:'#0e2119',text:'#f0fdf4',hMin:130,hMax:172,s:82,l:52},
+ {cat:'Velvet Rose',bg:'#12070b',surf:'#210e16',text:'#fff1f2',hMin:330,hMax:360,s:88,l:62},
+ {cat:'Oceanic',bg:'#050d16',surf:'#0c1c2e',text:'#f0f9ff',hMin:180,hMax:215,s:90,l:56},
+ {cat:'Daylight',bg:'#f4f5f8',surf:'#ffffff',text:'#111827',hMin:22,hMax:46,s:88,l:48}
+];
+
+function hslToHex(h,s,l){
+ s/=100;l/=100;
+ const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l);
+ const f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));
+ return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('');
+}
+
+const _t5kCache={},_p10kCache={};
+function getFree5kTheme(idx){
+ if(_t5kCache[idx])return _t5kCache[idx];
+ if(idx<APP_THEMES.length){
+  _t5kCache[idx]={...APP_THEMES[idx],id:'free5k_'+idx,num:idx+1,tier:'free'};
+  return _t5kCache[idx];
+ }
+ const base=T5K_BASES[idx%T5K_BASES.length];
+ const adj=T5K_ADJ[(idx*7)%T5K_ADJ.length];
+ const noun=T5K_NOUN[(idx*13+3)%T5K_NOUN.length];
+ const st=T5K_STYLES[Math.floor(idx/625)%T5K_STYLES.length];
+ const span=Math.max(1,base.hMax-base.hMin);
+ const hue=(base.hMin+((idx*29)%span))%360;
+ const gold=hslToHex(hue,base.s,base.l);
+ const rad=12+((idx*5)%15);
+ const obj={id:'free5k_'+idx,num:idx+1,tier:'free',name:`${adj} ${noun} ${st}`,cat:base.cat,bg:base.bg,surf:base.surf,gold,text:base.text,rad};
+ _t5kCache[idx]=obj;
+ return obj;
+}
+
+const P10K_PREFIX=['Majestic','24K Royal','Platinum','Holographic','Diamond','Emperor','Sovereign','Titan','Opulent','Monarch','Aurelia','Valkyrie','Infinity','Grandmaster','Celestia','Obsidian VIP','Starlight','Imperial VIP','Crown Jewel','Solstice'];
+const P10K_SUFFIX=['Palace','Dynasty','Relic','Sanctum','Vault','Empire','Odyssey','Genesis','Symphony','Cathedral','Mirage','Scepter','Chalice','Ascension','Radiance','Legacy','Nebula','Prestige','Couture','Elite'];
+function getPrem10kTheme(idx){
+ if(_p10kCache[idx])return _p10kCache[idx];
+ const base=T5K_BASES[(idx*3+1)%T5K_BASES.length];
+ const pre=P10K_PREFIX[(idx*11)%P10K_PREFIX.length];
+ const suf=P10K_SUFFIX[(idx*17+5)%P10K_SUFFIX.length];
+ const ver=Math.floor(idx/400)+1;
+ const span=Math.max(1,base.hMax-base.hMin);
+ const hue=(base.hMin+((idx*37)%span))%360;
+ const gold=hslToHex(hue,Math.min(100,base.s+5),Math.min(68,base.l+4));
+ const obj={
+  id:'prem10k_'+idx,
+  num:idx+1,
+  tier:'premium',
+  name:`${pre} ${suf} V${ver}`,
+  cat:base.cat,
+  bg:base.bg,
+  surf:base.surf,
+  gold,
+  text:base.text,
+  rad:18+((idx*3)%10)
+ };
+ _p10kCache[idx]=obj;
+ return obj;
+}
+
+let activeThemeCat='All (15,000)';
+let visibleThemeLimit=36;
+
+function renderThemeCategoryChips(){
+ const wrap=$('themeCatChips');if(!wrap)return;
+ wrap.innerHTML=T5K_CATS.map(c=>`<button type="button" class="cat-chip ${activeThemeCat===c?'active':''}" onclick="selectThemeCategory('${c}')">${esc(c)}</button>`).join('');
+}
+function selectThemeCategory(cat){
+ activeThemeCat=cat;
+ visibleThemeLimit=36;
+ renderThemeCategoryChips();
+ renderThemePresets();
+}
+function resetAndRender5kThemes(){
+ visibleThemeLimit=36;
+ renderThemePresets();
+}
+function loadMore5kThemes(){
+ visibleThemeLimit+=48;
+ renderThemePresets();
+}
+function pickRandom5kTheme(){
+ if(hasActivePremSub()&&Math.random()<0.5){
+  const rnd=Math.floor(Math.random()*10000);
+  const th=getPrem10kTheme(rnd);
+  applyAppTheme({...th});
+  localStorage.enAppTheme=JSON.stringify(appTheme);
+  toast(`👑 Applied Premium Theme #${th.num}: ${th.name}`);
+  return;
+ }
+ const rnd=Math.floor(Math.random()*5000);
+ const th=getFree5kTheme(rnd);
+ applyAppTheme({...th});
+ localStorage.enAppTheme=JSON.stringify(appTheme);
+ toast(`🎲 Applied Free Theme #${th.num}: ${th.name}`);
+}
+
+function lightenHex(hex,amt=0.45){const h=hex.replace('#','');if(h.length!==6)return '#ffe18a';const r=Math.min(255,Math.floor(parseInt(h.slice(0,2),16)+(255-parseInt(h.slice(0,2),16))*amt)),g=Math.min(255,Math.floor(parseInt(h.slice(2,4),16)+(255-parseInt(h.slice(2,4),16))*amt)),b=Math.min(255,Math.floor(parseInt(h.slice(4,6),16)+(255-parseInt(h.slice(4,6),16))*amt));return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function darkenHex(hex,amt=0.42){const h=hex.replace('#','');if(h.length!==6)return '#111111';const r=Math.max(0,Math.floor(parseInt(h.slice(0,2),16)*amt)),g=Math.max(0,Math.floor(parseInt(h.slice(2,4),16)*amt)),b=Math.max(0,Math.floor(parseInt(h.slice(4,6),16)*amt));return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function contrastPip(hex){const h=hex.replace('#','');if(h.length!==6)return '#1b1d24';const lum=(parseInt(h.slice(0,2),16)*299+parseInt(h.slice(2,4),16)*587+parseInt(h.slice(4,6),16)*114)/1000;return lum>145?'#1b1d24':'#ffffff'}
+
+function applyAppTheme(t){
+ appTheme=Object.assign({},appTheme,t);
+ const root=document.documentElement;
+ root.style.setProperty('--bg',appTheme.bg);root.style.setProperty('--surface',appTheme.surf);
+ root.style.setProperty('--surface2',lightenHex(appTheme.surf,0.08));root.style.setProperty('--line',lightenHex(appTheme.surf,0.18));
+ root.style.setProperty('--gold',appTheme.gold);root.style.setProperty('--gold2',lightenHex(appTheme.gold,0.45));
+ root.style.setProperty('--text',appTheme.text);root.style.setProperty('--muted',contrastPip(appTheme.bg)==='#ffffff'?'#9ca3af':'#4b5563');
+ root.style.setProperty('--rad',appTheme.rad+'px');
+ root.style.setProperty('--royalGoldGrad',`linear-gradient(135deg,${lightenHex(appTheme.gold,0.58)} 0%,${appTheme.gold} 48%,${darkenHex(appTheme.gold,0.52)} 100%)`);
+ root.style.setProperty('--igGrad',`linear-gradient(135deg,${lightenHex(appTheme.gold,0.55)} 0%,${appTheme.gold} 45%,${darkenHex(appTheme.gold,0.68)} 78%,${darkenHex(appTheme.gold,0.42)} 100%)`);
+ root.style.setProperty('--goldBorder',`1px solid ${appTheme.gold}6b`);
+ if($('thBg'))$('thBg').value=appTheme.bg;if($('thSurf'))$('thSurf').value=appTheme.surf;
+ if($('thGold'))$('thGold').value=appTheme.gold;if($('thText'))$('thText').value=appTheme.text;
+ if($('thRad'))$('thRad').value=appTheme.rad;if($('thRadVal'))$('thRadVal').textContent=appTheme.rad+'px';
+ if($('themeNameBadge'))$('themeNameBadge').textContent=appTheme.name||'Royal';
+ renderThemePresets();
+}
+function renderThemePresets(){
+ const box=$('themePresets');if(!box)return;
+ updatePremSubBadge();
+ renderThemeCategoryChips();
+ const q=($('themeSearchInput')?.value||'').trim().toLowerCase();
+ const vipActive=hasActivePremSub();
+ const matches=[];
+ const includePrem=activeThemeCat!=='🆓 5K Free';
+ const includeFree=activeThemeCat!=='👑 10K Premium';
+
+ if(includePrem){
+  for(let i=0;i<10000;i++){
+   const t=getPrem10kTheme(i);
+   if(activeThemeCat!=='All (15,000)'&&activeThemeCat!=='👑 10K Premium'&&t.cat!==activeThemeCat)continue;
+   if(q&&!t.name.toLowerCase().includes(q)&&!t.cat.toLowerCase().includes(q)&&!String(t.num).includes(q)&&!'premium'.includes(q))continue;
+   matches.push(t);
+   if(!q&&matches.length>=Math.ceil(visibleThemeLimit/2))break;
+  }
+ }
+ if(includeFree){
+  for(let i=0;i<5000;i++){
+   const t=getFree5kTheme(i);
+   if(activeThemeCat!=='All (15,000)'&&activeThemeCat!=='🆓 5K Free'&&t.cat!==activeThemeCat)continue;
+   if(q&&!t.name.toLowerCase().includes(q)&&!t.cat.toLowerCase().includes(q)&&!String(t.num).includes(q)&&!'free'.includes(q))continue;
+   matches.push(t);
+   if(!q&&matches.length>=visibleThemeLimit)break;
+  }
+ }
+
+ let totalCount=matches.length;
+ if(!q){
+  if(activeThemeCat==='All (15,000)')totalCount=15000;
+  else if(activeThemeCat==='👑 10K Premium')totalCount=10000;
+  else if(activeThemeCat==='🆓 5K Free')totalCount=5000;
+ }
+ if($('themeCountLabel'))$('themeCountLabel').textContent=`${totalCount.toLocaleString()} Themes`;
+ const slice=matches.slice(0,visibleThemeLimit);
+ if($('loadMoreThemesBtn')){
+  $('loadMoreThemesBtn').classList.toggle('hidden',slice.length>=totalCount);
+  $('loadMoreThemesBtn').textContent=`⬇ Load More Themes (${slice.length} / ${totalCount.toLocaleString()})`;
+ }
+ box.innerHTML=slice.length
+  ? slice.map(t=>{
+     const isPrem=t.tier==='premium';
+     const locked=isPrem&&!vipActive;
+     return `<div class="theme-card ${appTheme.id===t.id?'active':''}" style="background:${t.surf};color:${t.text}" onclick="selectThemePreset('${t.id}')">
+      <div class="theme-bar" style="background:linear-gradient(90deg,${t.bg},${t.gold})"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+       <b style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.name)}</b>
+       ${isPrem?`<span class="prem-badge">${locked?'🔒 VIP':'👑 VIP'}</span>`:`<span class="free-badge">FREE</span>`}
+      </div>
+      <div style="font-size:10.5px;opacity:.75;margin-top:3px">#${t.num} · ${esc(t.cat)}</div>
+     </div>`;
+    }).join('')
+  : `<div class="muted" style="grid-column:1/-1;text-align:center;padding:16px">No themes matched "${esc(q)}". Try searching Royal, Holographic, Gold, or Emerald.</div>`;
+}
+function selectThemePreset(id){
+ let t=APP_THEMES.find(x=>x.id===id);
+ if(!t&&String(id).startsWith('free5k_')){
+  const idx=parseInt(String(id).slice(7),10)||0;
+  t=getFree5kTheme(idx);
+ }
+ if(!t&&String(id).startsWith('prem10k_')){
+  if(!hasActivePremSub()){
+   openPremSubModal('month');
+   toast('👑 Subscribe (Week ₹199 · Month ₹499 · Year ₹1,999) to unlock 10K Premium Themes!');
+   return;
+  }
+  const idx=parseInt(String(id).slice(8),10)||0;
+  t=getPrem10kTheme(idx);
+ }
+ if(t){applyAppTheme({...t});localStorage.enAppTheme=JSON.stringify(appTheme);toast(`🎨 Applied #${t.num||1} ${t.name}`)}
+}
+function updateCustomAppTheme(){applyAppTheme({id:'custom',name:'Custom',bg:$('thBg').value,surf:$('thSurf').value,gold:$('thGold').value,text:$('thText').value,rad:+$('thRad').value})}
+function saveAppTheme(){localStorage.enAppTheme=JSON.stringify(appTheme);toast('🎨 Custom App Theme saved across all screens!')}
+function resetAppTheme(){selectThemePreset('gold');setCustomPawn('#e4434a');setCustomDice('#ffffff','#1b1d24');toast('🔄 Reset to Royal Crown Gold')}
+
+function rgbToHex(rgb){const m=rgb.match(/\d+/g);if(!m)return '';return '#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('').toLowerCase()}
+function applyCustomColors(){
+ document.documentElement.style.setProperty('--userColor',customPawnColor);
+ document.documentElement.style.setProperty('--diceBg',customDiceBg);
+ document.documentElement.style.setProperty('--dicePip',customDicePip);
+ ['customPawnPicker','customPawnPicker2'].forEach(id=>{if($(id))$(id).value=customPawnColor});
+ ['customDicePicker','customDicePicker2'].forEach(id=>{if($(id))$(id).value=customDiceBg});
+ document.querySelectorAll('#pawnSwatches .swatch-btn,#pawnSwatchesTheme .swatch-btn').forEach(b=>b.classList.toggle('active',b.style.backgroundColor&&rgbToHex(b.style.backgroundColor)===customPawnColor.toLowerCase()));
+ document.querySelectorAll('#diceSwatches .swatch-btn,#diceSwatchesTheme .swatch-btn').forEach(b=>b.classList.toggle('active',b.style.backgroundColor&&rgbToHex(b.style.backgroundColor)===customDiceBg.toLowerCase()));
+ buildLudo();if(SN.on)renderSnakeYard();
+}
+function setCustomPawn(hex){customPawnColor=hex;localStorage.enPawnColor=hex;applyCustomColors()}
+function setCustomDice(bg,pip){customDiceBg=bg;customDicePip=pip||contrastPip(bg);localStorage.enDiceBg=customDiceBg;localStorage.enDicePip=customDicePip;applyCustomColors()}
+
+function persist(){
+ localStorage.enCoins=coins;localStorage.enGoldCoins=goldCoins;localStorage.enDailyN=dailyN;
+ localStorage.enGames=games;localStorage.enWins=wins;localStorage.enEarned=earned;
+ localStorage.enSpent=spent;localStorage.enWithdrawn=totalWithdrawn;
+ localStorage.enActivity=JSON.stringify(activity.slice(0,30));
+ localStorage.enWithdrawals=JSON.stringify(withdrawals.slice(0,20));
+ refresh();
+}
+function refresh(){
+ if($('headCoins'))$('headCoins').textContent=coins;if($('headGold'))$('headGold').textContent=goldCoins;
+ if($('homeCoins'))$('homeCoins').textContent=coins;if($('homeGold'))$('homeGold').textContent=goldCoins;
+ if($('homeGoldBig'))$('homeGoldBig').textContent=goldCoins;if($('walletCoins'))$('walletCoins').textContent=coins;
+ if($('walletGold'))$('walletGold').textContent=goldCoins;if($('earnT'))$('earnT').textContent='₹'+earned;
+ if($('spendT'))$('spendT').textContent='₹'+spent;if($('withdrawnT'))$('withdrawnT').textContent='₹'+totalWithdrawn;
+ if($('gamesCount'))$('gamesCount').textContent=games;if($('winsCount'))$('winsCount').textContent=wins;
+ if($('welcome'))$('welcome').textContent='Hello, '+(user||'Guest')+' 👋';
+ document.querySelectorAll('.gbal').forEach(e=>e.textContent=goldCoins);
+ if($('activity'))$('activity').innerHTML=activity.slice(0,10).map(x=>'• '+x).join('<br>')||'No activity yet.';
+ if($('wdHistory'))$('wdHistory').innerHTML=withdrawals.length?withdrawals.map(w=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span><b>₹${w.amt}</b> → ${w.to} (${w.method.toUpperCase()})<br><small class="muted">${w.dt}</small></span><span style="color:#6bff9a;font-weight:700">${w.status}</span></div>`).join(''):'No withdrawals requested yet.';
+}
+function eppNavigate(id){
+ document.querySelectorAll('.epp-page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ const g=(id=='epp-ludo'||id=='epp-snake')?'epp-games':id;
+ document.querySelectorAll('#eppNav button').forEach(b=>b.classList.toggle('active',b.dataset.p==g));
+ scrollTo(0,0);refresh();
+}
+
+function dailyBonus(){
+ let d=new Date().toDateString();
+ if(lastDaily===d){toast('Daily bonus already collected today.');return}
+ lastDaily=d;localStorage.enLastDaily=d;coins+=5;goldCoins+=5;earned+=5;dailyN++;
+ activity.unshift('Daily Check-In +₹5 🪙 (+5 ⚡)');persist();toast('+₹5 Gold Coins & +5 Energy Coins added!');
+}
+function watchEarnTask(){goldCoins+=10;coins+=5;earned+=10;activity.unshift('Reward Video Task +₹10 🪙');persist();toast('🎉 Earned +₹10 Gold Coins!')}
+function claimReferral(){goldCoins+=25;earned+=25;activity.unshift('Referral Bonus +₹25 🪙');persist();toast('🎁 Referral bonus +₹25 Gold Coins credited!')}
+function addGoldTopup(amt){goldCoins+=amt;activity.unshift('Wallet Top-Up +₹'+amt+' 🪙');persist();toast('+₹'+amt+' Gold Coins added!')}
+
+function toggleWdFields(){const m=$('wdMethod').value;$('wdUpiBox').classList.toggle('hidden',m!=='upi');$('wdBankBox').classList.toggle('hidden',m!=='bank')}
+function submitWithdrawal(){
+ const amt=Number($('wdAmount').value||0),method=$('wdMethod').value,st=$('wdStatus');
+ if(!Number.isFinite(amt)||amt<100){st.classList.remove('hidden');st.innerHTML='⚠️ Minimum withdrawal amount is <b>₹100</b>.';return}
+ if(amt>goldCoins){st.classList.remove('hidden');st.innerHTML='⚠️ Insufficient Gold Coin balance (Available: <b>₹'+goldCoins+'</b>).';return}
+ let dest='';
+ if(method==='upi'){
+  const upi=($('wdUpi').value||'').trim();
+  if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(upi)){st.classList.remove('hidden');st.innerHTML='⚠️ Enter a valid UPI ID (e.g. name@okaxis).';return}
+  dest=upi;
+ }else{
+  const nm=($('wdBankName').value||'').trim(),acc=($('wdBankAcc').value||'').trim(),ifsc=($('wdBankIfsc').value||'').trim().toUpperCase();
+  if(!nm||!/^\d{9,18}$/.test(acc)||!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)){st.classList.remove('hidden');st.innerHTML='⚠️ Enter valid Account Holder Name, Account Number, and IFSC Code.';return}
+  dest=nm+' (A/c ••••'+acc.slice(-4)+')';
+ }
+ goldCoins-=amt;totalWithdrawn+=amt;
+ withdrawals.unshift({amt,method,to:dest,dt:new Date().toLocaleString(),status:'Requested'});
+ activity.unshift('Withdrawal −₹'+amt+' → '+dest);$('wdAmount').value='';persist();
+ st.classList.remove('hidden');st.innerHTML=`✅ Withdrawal of <b>₹${amt}</b> submitted to <b>${dest}</b>. Remaining Gold Balance: <b>₹${goldCoins}</b>.`;
+}
+
+function calcBill(){let p=+$('prev').value,c=+$('curr').value,r=+$('rate').value,f=+$('fixed').value;if([p,c,r,f].some(x=>!Number.isFinite(x)||x<0)||c<p){toast('Check readings and charges.');return}let units=c-p,total=units*r+f;$('billResult').classList.remove('hidden');$('billResult').innerHTML=`<b>Estimated EB bill</b><br>Units used: ${units.toFixed(2)} kWh<br>Energy charge: ₹${(units*r).toFixed(2)}<br>Fixed charge: ₹${f.toFixed(2)}<hr>Estimated total: <b>₹${total.toFixed(2)}</b>`}
+function calcSolar(){let cap=+$('capacity').value,h=+$('sunhours').value,r=+$('solarRate').value,u=+$('usage').value;if([cap,h,r,u].some(x=>!Number.isFinite(x)||x<0)){toast('Enter valid non-negative values.');return}let gen=cap*h*.8,used=Math.min(gen,u),save=used*r;$('solarResult').classList.remove('hidden');$('solarResult').innerHTML=`Estimated generation: <b>${gen.toFixed(2)} kWh/day</b><br>Solar used at home: ${used.toFixed(2)} kWh/day<br>Estimated daily bill saving: <b>₹${save.toFixed(2)}</b><br>Estimated 30-day saving: ₹${(save*30).toFixed(2)}`}
+
+const LEGAL_DOCS={
+ tc:{title:'📜 Terms & Conditions',html:`<p><b>1. Acceptance of Terms:</b> By using Energy Super App, E+, or E++, you agree to these Terms &amp; Conditions.</p><p><b>2. Game Rules:</b> Ludo and Snake Ludo entry tiers (₹5, ₹20, ₹40, ₹100) and payouts operate strictly according to match completion rules.</p><p><b>3. Withdrawals:</b> Minimum withdrawal threshold is <b>₹100</b>.</p>`},
+ pp:{title:'🔒 Privacy Policy',html:`<p><b>1. Local Storage:</b> Your username, feed posts, chat history, and coin ledger are stored locally on your device.</p>`},
+ cp:{title:'©️ Copyright Terms & Conditions',html:`<p><b>© 2026 Energy Super App · E+ &amp; E++. All Rights Reserved.</b></p>`}
+};
+function openLegal(tabKey){
+ const existing=$('legalModal');if(existing)existing.remove();
+ const m=document.createElement('div');m.id='legalModal';m.className='legal-modal';
+ const doc=LEGAL_DOCS[tabKey]||LEGAL_DOCS.tc;
+ m.innerHTML=`<div class="legal-box"><div class="row"><h3>${doc.title}</h3><button class="secondary" onclick="$('legalModal').remove()">✕ Close</button></div><div class="legal-tabs"><button class="${tabKey==='tc'?'on':''}" onclick="openLegal('tc')">Terms &amp; Conditions</button><button class="${tabKey==='pp'?'on':''}" onclick="openLegal('pp')">Privacy Policy</button><button class="${tabKey==='cp'?'on':''}" onclick="openLegal('cp')">Copyright © Terms</button></div><div class="muted" style="line-height:1.65">${doc.html}</div></div>`;
+ document.body.appendChild(m);
+}
+
+const sl=ms=>new Promise(r=>setTimeout(r,ms));let AC;
+function beep(f=440,d=.08){if(!SND)return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function vib(n){if(VIB&&navigator.vibrate)navigator.vibrate(n)}
+function setOpt(k){if(k=='s')SND^=1;else VIB^=1;document.querySelectorAll('.snd').forEach(b=>b.textContent=SND?'🔊 Sound on':'🔇 Sound off');document.querySelectorAll('.vb').forEach(b=>b.textContent=VIB?'📳 Vibration on':'📴 Vibration off')}
+function chargeGold(n,l){if(goldCoins<n){toast('Not enough Gold Coins (🪙₹'+n+' required).');return 0}goldCoins-=n;spent+=n;games++;activity.unshift(l+' entry −₹'+n+' 🪙');persist();return 1}
+function earnGold(n,l){goldCoins+=n;earned+=n;wins++;activity.unshift(l+' win +₹'+n+' 🪙');persist()}
+
+const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function face(d){let h='<div class="face">';for(let i=0;i<9;i++)h+='<i class="pip'+(PIP[d].includes(i)?' on':'')+(d==1?' r':'')+'"></i>';return h+'</div>'}
+async function rollAnim(el){el.classList.add('rolling');beep(300);let d;for(let i=0;i<8;i++){d=1+Math.random()*6|0;el.innerHTML=face(d);await sl(65)}el.classList.remove('rolling');vib(25);return d}
+
+const pawn=(c,uid)=>{
+ const dk=darkenHex(c,0.38),hi=lightenHex(c,0.55),gid='pg_'+uid+'_'+c.replace('#','');
+ return `<svg viewBox="0 0 32 38"><defs><radialGradient id="${gid}" cx="34%" cy="24%" r="68%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="28%" stop-color="${hi}"/><stop offset="65%" stop-color="${c}"/><stop offset="100%" stop-color="${dk}"/></radialGradient></defs><ellipse cx="16" cy="34" rx="11" ry="3.4" fill="rgba(0,0,0,0.52)"/><ellipse cx="16" cy="31.5" rx="10" ry="3" fill="${dk}" stroke="#fff" stroke-width="1"/><path d="M6.8 31 C6.8 22.5, 11 19, 12.4 14.8 L19.6 14.8 C21 19, 25.2 22.5, 25.2 31 Z" fill="url(#${gid})" stroke="#fff" stroke-width="1.2"/><ellipse cx="16" cy="15.2" rx="4.6" ry="1.4" fill="${hi}" opacity="0.8"/><circle cx="16" cy="9.8" r="6.4" fill="url(#${gid})" stroke="#fff" stroke-width="1.2"/><ellipse cx="13.6" cy="7.5" rx="2.1" ry="1.3" transform="rotate(-25 13.6 7.5)" fill="#ffffff" opacity="0.82"/></svg>`;
+};
+function playerColors(){const pool=['#2587df','#f5d22e','#48a653','#a855f7'].filter(x=>x.toLowerCase()!==customPawnColor.toLowerCase());return [customPawnColor,pool[0],pool[1],pool[2]]}
+
+/* Ludo Engine */
+const LP=[];(function(){const s=(x,y)=>LP.push([x,y]);s(6,13);for(let y=12;y>=9;y--)s(6,y);for(let x=5;x>=0;x--)s(x,8);s(0,7);s(0,6);for(let x=1;x<=5;x++)s(x,6);for(let y=5;y>=0;y--)s(6,y);s(7,0);s(8,0);for(let y=1;y<=5;y++)s(8,y);for(let x=9;x<=14;x++)s(x,6);s(14,7);s(14,8);for(let x=13;x>=9;x--)s(x,8);for(let y=9;y<=14;y++)s(8,y);s(7,14);s(6,14)})();
+const rc=(k,x,y)=>[[x,y],[15-y,x],[15-x,15-y],[y,15-x]][k],rcell=(k,x,y)=>{const r=rc(k,x+.5,y+.5);return[r[0]-.5,r[1]-.5]};
+const LU={on:0,id:0,auto:true,t:0,d:0,six:0,ph:'',pl:[],cols:[],entry:5,prize:15},lMsg=t=>$('lmsg').textContent=t;
+
+function buildLudo(){
+ const cols=playerColors();
+ if($('lctr'))$('lctr').style.background=`conic-gradient(from -45deg,${cols[2]} 0 25%,${cols[3]} 0 50%,${cols[0]} 0 75%,${cols[1]} 0)`;
+ const m={};LP.forEach(([x,y],j)=>m[x+','+y]='path'+(j%13==0?' h'+Math.floor(j/13):'')+(j%13==8?' safe':''));
+ for(let k=0;k<4;k++)for(let t=0;t<5;t++){const[x,y]=rcell(k,7,13-t);m[x+','+y]='path h'+k}
+ let h='';
+ for(let y=0;y<15;y++)for(let x=0;x<15;x++){
+  let c=m[x+','+y],bg='';
+  if(!c){const qx=x<6?0:x>8?1:-1,qy=y<6?0:y>8?1:-1;if(qx>=0&&qy>=0){const k=qx?(qy?3:2):(qy?0:1),ox=x%9,oy=y%9;if(ox>=1&&ox<=4&&oy>=1&&oy<=4)c='wbox';else{c='home';bg=`background:${cols[k]}`}}else c=''}
+  else if(c.includes('h0'))bg=`background:${cols[0]}`;else if(c.includes('h1'))bg=`background:${cols[1]}`;else if(c.includes('h2'))bg=`background:${cols[2]}`;else if(c.includes('h3'))bg=`background:${cols[3]}`;
+  h+=`<div class="lcell ${c}" style="${bg}"></div>`;
+ }
+ if($('lb'))$('lb').innerHTML=h;
+}
+function lXY(P,i){const p=P.p[i],k=P.k;if(p<0)return rc(k,[2,4,2,4][i],[11,11,13,13][i]);if(p<=50){const c=LP[(13*k+p)%52];return[c[0]+.5,c[1]+.5]}if(p<56)return rc(k,7.5,13.5-(p-51));return rc(k,7.5+(i-1.5)*.3,8.5)}
+function lPos(hopPi=-1,hopI=-1){
+ const g={};LU.pl.forEach((P,pi)=>P.p.forEach((p,i)=>{const[x,y]=lXY(P,i);(g[x+','+y]=g[x+','+y]||[]).push([pi,i,x,y])}));
+ for(const k in g)g[k].forEach(([pi,i,x,y],n,a)=>{const e=$('lp'+pi+'_'+i);if(e){e.style.left=((x+(n-(a.length-1)/2)*.3)/15*100)+'%';e.style.top=(y/15*100)+'%';if(pi===hopPi&&i===hopI){e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')}}});
+}
+function lUI(){LU.pl.forEach((P,pi)=>{$('lc'+pi).classList.toggle('active',pi==LU.t);$('ls'+pi).textContent=Math.round(P.p.reduce((a,p)=>a+Math.max(p+1,0),0)/228*100)+'% · '+P.p.filter(p=>p==56).length+'/4 home'})}
+const lMov=(P,d)=>P.p.map((p,i)=>(p<0?d==6:p+d<=56)?i:-1).filter(i=>i>=0),sf=t=>t%13==0||t%13==8;
+function lPick(P,d,m){let b=m[0],bs=-1;m.forEach(i=>{const p=P.p[i],t=p<0?0:p+d;let s=t==56?100:0;if(p<0)s+=40;if(t<=50&&!sf(t)){const a=(13*P.k+t)%52;LU.pl.forEach(Q=>{if(Q!=P)Q.p.forEach(q=>{if(q>=0&&q<=50&&(13*Q.k+q)%52==a)s+=80})})}if(sf(t))s+=10;s+=t/10;if(s>bs){bs=s;b=i}});return b}
+function lStart(n,entry,prize){
+ if(LU.on)return;entry=entry||5;prize=prize||15;if(!chargeGold(entry,'Ludo (₹'+entry+')'))return;
+ buildLudo();const cols=playerColors(),names=['You','Ravi','Sana','Meena'];
+ LU.id++;LU.entry=entry;LU.prize=prize;LU.cols=cols;LU.pl=[0,1,2,3].map(k=>({k,name:names[k],bot:k>0,p:[-1,-1,-1,-1]}));LU.t=0;LU.d=0;LU.six=0;LU.on=1;
+ $('lLobby').classList.add('hidden');$('lGame').classList.remove('hidden');$('lprize').textContent='Entry 🪙₹'+entry+' · Win 🪙₹'+prize+' · Total 4 Pawns';
+ $('lchips').innerHTML=LU.pl.map((P,pi)=>`<div class="playerchip" id="lc${pi}" onclick="lChip(${pi})"><span class="dot" style="background:${cols[P.k]}"></span><b>${P.name}</b><div class="dice-stage" style="margin:8px auto"><div class="dice sm" id="ld${pi}">${face(1)}</div></div><div class="st" id="ls${pi}"></div></div>`).join('');
+ $('lslots').innerHTML=[0,1,2,3].map(k=>[0,1,2,3].map(i=>{const[x,y]=lXY({k,p:[-1,-1,-1,-1]},i);return`<div class="slot" style="left:${x/15*100}%;top:${y/15*100}%;border-color:${cols[k]};background:${cols[k]}44"></div>`}).join('')).join('');
+ $('lpawns').innerHTML=LU.pl.map((P,pi)=>[0,1,2,3].map(i=>`<div class="pl" id="lp${pi}_${i}" onclick="lClick(${pi},${i})">${pawn(cols[P.k],'l'+pi+'_'+i)}</div>`).join('')).join('');
+ lPos();lTurn();
+}
+async function lTurn(){lUI();const P=LU.pl[LU.t],id=LU.id,t=LU.t;LU.ph='roll';lMsg(P.bot?P.name+"'s turn":'Your turn. Tap your 3D dice to roll.');if(P.bot&&LU.auto){await sl(650);if(LU.id==id&&LU.t==t&&LU.ph=='roll')lRoll()}}
+const lNext=id=>{if(LU.id!=id)return;LU.t=(LU.t+1)%LU.pl.length;LU.six=0;lTurn()};
+async function lRoll(){
+ if(!LU.on||LU.ph!='roll')return;LU.ph='busy';const id=LU.id,P=LU.pl[LU.t],d=await rollAnim($('ld'+LU.t));if(LU.id!=id)return;
+ LU.d=d;LU.six=d==6?LU.six+1:0;if(LU.six==3){lMsg('Three sixes! Turn lost.');await sl(850);return lNext(id)}
+ const m=lMov(P,d);if(!m.length){lMsg(P.name+' rolled '+d+' · no move');await sl(850);return lNext(id)}
+ if(P.bot){await sl(350);return lMove(lPick(P,d,m),id)}
+ LU.ph='move';lMsg('You rolled '+d+'! Tap any glowing 3D pawn to move.');m.forEach(i=>$('lp'+LU.t+'_'+i).classList.add('can'));
+}
+function lClick(pi,i){if(LU.ph=='move'&&pi==LU.t&&$('lp'+pi+'_'+i).classList.contains('can'))lMove(i,LU.id)}
+async function lMove(i,id){
+ LU.ph='busy';document.querySelectorAll('.pl.can').forEach(e=>e.classList.remove('can'));
+ const P=LU.pl[LU.t],d=LU.d;let cap=0;
+ if(P.p[i]<0){P.p[i]=0;lPos(LU.t,i);beep(520);await sl(280)}
+ else{const t=P.p[i]+d;while(P.p[i]<t){P.p[i]++;lPos(LU.t,i);beep(400+P.p[i]*3,.04);await sl(135);if(LU.id!=id)return}}
+ const t=P.p[i];
+ if(t<=50&&!sf(t)){const a=(13*P.k+t)%52;LU.pl.forEach(Q=>{if(Q!=P)Q.p.forEach((q,j)=>{if(q>=0&&q<=50&&(13*Q.k+q)%52==a){Q.p[j]=-1;cap=1}})});if(cap){beep(180,.2);vib(80);lPos();lMsg(P.name+' captured a pawn!');await sl(650)}}
+ if(LU.id!=id)return;lUI();if(P.p.every(p=>p==56))return lEnd(P);
+ if(d==6||cap||t==56){lMsg(P.name+' gets another turn');await sl(450);if(LU.id==id)lTurn()}else lNext(id);
+}
+function lEnd(P){LU.on=0;if(!P.bot){earnGold(LU.prize,'Ludo');toast('🎉 You won Ludo! +₹'+LU.prize+' Gold Coins')}else toast(P.name+' won this match.');lQuit()}
+function lQuit(){LU.on=0;LU.id++;$('lGame').classList.add('hidden');$('lLobby').classList.remove('hidden');refresh()}
+function lChip(pi){if(pi==LU.t&&LU.ph=='roll'&&(!LU.pl[pi].bot||!LU.auto))lRoll()}
+function lRollBtn(){const P=LU.pl[LU.t];if(P&&!P.bot)lRoll()}
+function lAuto(){LU.auto=!LU.auto;$('lauto').textContent='Enemy dice: '+(LU.auto?'Auto':'Tap');if(LU.auto&&LU.on&&LU.ph=='roll'&&LU.pl[LU.t].bot)lRoll()}
+
+/* Snake Ludo Engine */
+const SL={4:25,13:46,20:38,33:49,42:63,50:69,71:91},SS={97:61,88:52,66:27,58:17,45:7,36:14},SF=[8,23,40,56,72,84],SNM=['You','Blue','Gold','Green'],SNK=['#8e44ad','#c0392b','#27ae60','#2980b9','#e0a800','#17a2b8'],SB=['#e4434a','#f5d22e','#4198d5','#48a653','#f39a27'];
+const SN={on:0,id:0,t:0,d:0,six:0,ph:'',auto:true,pl:[],cols:[],legal:[],entry:5,prize:15},smsg=t=>$('smsg').textContent=t,sxy=n=>{const r=(n-1)/10|0,c=r%2?9-(n-1)%10:(n-1)%10;return[c*10+5,(9-r)*10+5]};
+function buildSnake(){
+ let h='';for(let rr=0;rr<10;rr++)for(let c=0;c<10;c++){const r=9-rr,n=r*10+(r%2?10-c:c+1);h+=`<div class="scell${SF.includes(n)?' safe':''}" style="background:${SB[(n*3+r)%5]}">${n}${SF.includes(n)?'⭐':''}</div>`}
+ let s='';
+ Object.entries(SL).forEach(([a,b])=>{const[x1,y1]=sxy(+a),[x2,y2]=sxy(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L*1.7,ny=dx/L*1.7,st='style="stroke:#111;stroke-width:.9"';s+=`<line x1="${x1+nx}" y1="${y1+ny}" x2="${x2+nx}" y2="${y2+ny}" ${st}/><line x1="${x1-nx}" y1="${y1-ny}" x2="${x2-nx}" y2="${y2-ny}" ${st}/>`;for(let t=.08;t<1;t+=.09)s+=`<line x1="${x1+dx*t+nx}" y1="${y1+dy*t+ny}" x2="${x1+dx*t-nx}" y2="${y1+dy*t-ny}" style="stroke:#111;stroke-width:.7"/>`});
+ Object.entries(SS).forEach(([a,b],q)=>{const[x1,y1]=sxy(+a),[x2,y2]=sxy(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,col=SNK[q];let d='';for(let i=0;i<=24;i++){const t=i/24,o=2.4*Math.sin(t*Math.PI*3.5)*(1-t*.5);d+=(i?'L':'M')+(x1+dx*t+nx*o).toFixed(1)+' '+(y1+dy*t+ny*o).toFixed(1)}s+=`<path d="${d}" style="stroke:${col};stroke-width:3;fill:none"/><path d="${d}" style="stroke:#fff;stroke-width:.6;stroke-dasharray:1 1.4;fill:none"/><circle cx="${x1}" cy="${y1}" r="2.4" style="fill:${col};stroke:#fff;stroke-width:.4"/>`});
+ $('sb').innerHTML=h+`<svg class="snakeoverlay" viewBox="0 0 100 100" preserveAspectRatio="none">${s}</svg><div class="lay2" id="stoks"></div>`;
+}
+function renderSnakeYard(){
+ if(!$('syard')||!SN.pl.length)return;
+ $('syard').innerHTML=SN.pl.map((P,pi)=>{
+  const isTurn=SN.on&&SN.t===pi,homeCount=P.p.filter(x=>x===0).length,doneCount=P.p.filter(x=>x===100).length;
+  const pawnsHtml=P.p.map((pos,idx)=>{const canPick=SN.ph==='move'&&SN.t===pi&&pos===0&&SN.legal.includes(idx),onBoard=pos>0;return`<span class="syard-pawn ${onBoard?'inplay':''} ${canPick?'can':''}" onclick="sTapPawn(${pi},${idx})">${pawn(SN.cols[pi],'sy'+pi+'_'+idx)}</span>`}).join('');
+  return `<div class="syard-box ${isTurn?'active':''}"><div><b style="font-size:13px">${P.name}</b><div class="muted" style="font-size:11px">🏠${homeCount} · 🏁${doneCount}/4</div></div><div class="syard-pawns">${pawnsHtml}</div></div>`;
+ }).join('');
+}
+function sPos(hopPi=-1,hopIdx=-1){
+ renderSnakeYard();const g={};SN.pl.forEach((P,pi)=>P.p.forEach((pos,idx)=>{if(pos>0)(g[pos]=g[pos]||[]).push([pi,idx])}));
+ SN.pl.forEach((P,pi)=>P.p.forEach((pos,idx)=>{
+  const e=$('st'+pi+'_'+idx);if(!e)return;if(pos<=0){e.style.visibility='hidden';e.classList.remove('can');return}
+  e.style.visibility='visible';const canPick=SN.ph==='move'&&SN.t===pi&&SN.legal.includes(idx);e.classList.toggle('can',canPick);
+  const[x,y]=sxy(pos),arr=g[pos],slot=arr.findIndex(item=>item[0]===pi&&item[1]===idx),o=(slot-(arr.length-1)/2)*2.6;
+  e.style.left=(x+o)+'%';e.style.top=(y+o*.45)+'%';if(pi===hopPi&&idx===hopIdx){e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')}
+ }));
+}
+function sUI(){SN.pl.forEach((P,i)=>{$('sc'+i).classList.toggle('active',i==SN.t);const done=P.p.filter(x=>x===100).length,active=P.p.filter(x=>x>0&&x<100);$('ss'+i).textContent=active.length?'📍 Squares: '+active.join(', '):`🏠 All in Home · 🏁 ${done}/4`});renderSnakeYard()}
+function sLegalMoves(P,d){return P.p.map((pos,idx)=>pos===0?(d===6?idx:-1):(pos>0&&pos+d<=100?idx:-1)).filter(idx=>idx>=0)}
+function sPickBestAI(P,d,legal){let best=legal[0],bestSc=-999;legal.forEach(idx=>{const pos=P.p[idx];let sc=0;if(pos===0)sc+=65;else{const q=pos+d;if(q===100)sc+=220;if(SL[q])sc+=95+(SL[q]-q);if(SS[q])sc-=75;if(SF.includes(q))sc+=25;SN.pl.forEach((Q,qi)=>{if(qi!==SN.t&&Q.p.includes(q)&&!SF.includes(q))sc+=90});sc+=q*0.35}if(sc>bestSc){bestSc=sc;best=idx}});return best}
+function sStart(entry,prize){
+ if(SN.on)return;entry=entry||5;prize=prize||15;if(!chargeGold(entry,'Snake Ludo (₹'+entry+')'))return;
+ const cols=playerColors();SN.id++;SN.on=1;SN.t=0;SN.d=0;SN.six=0;SN.entry=entry;SN.prize=prize;SN.cols=cols;SN.legal=[];
+ SN.pl=SNM.map((n,i)=>({name:n,p:[0,0,0,0],bot:i>0}));$('sLobby').classList.add('hidden');$('sGame').classList.remove('hidden');
+ $('sprize').textContent='Entry 🪙₹'+entry+' · Win 🪙₹'+prize+' · Total 4 Pawns Each';
+ $('schips').innerHTML=SNM.map((n,i)=>`<div class="playerchip" id="sc${i}" onclick="sChip(${i})"><span class="dot" style="background:${cols[i]}"></span><b>${n}</b><div class="dice-stage" style="margin:8px auto"><div class="dice sm" id="sd${i}">${face(1)}</div></div><div class="st" id="ss${i}"></div></div>`).join('');
+ $('stoks').innerHTML=SN.pl.map((P,pi)=>[0,1,2,3].map(idx=>`<div class="stok" id="st${pi}_${idx}" onclick="sTapPawn(${pi},${idx})" style="visibility:hidden">${pawn(cols[pi],'sb'+pi+'_'+idx)}</div>`).join('')).join('');
+ sPos();sTurn();
+}
+async function sTurn(){sUI();SN.ph='roll';SN.legal=[];const P=SN.pl[SN.t],id=SN.id,t=SN.t;smsg(P.bot?P.name+"'s turn":'Your turn. Tap your 3D dice to roll.');if(P.bot&&SN.auto){await sl(650);if(SN.id==id&&SN.t==t&&SN.ph=='roll')sRoll()}}
+async function sRoll(){
+ if(!SN.on||SN.ph!='roll')return;SN.ph='busy';const id=SN.id,i=SN.t,P=SN.pl[i],d=await rollAnim($('sd'+i));if(SN.id!=id)return;
+ SN.d=d;SN.six=d==6?SN.six+1:0;if(SN.six==3){SN.six=0;smsg('Three sixes — turn lost!');await sl(800);if(SN.id==id){SN.t=(SN.t+1)%4;sTurn()}return}
+ const legal=sLegalMoves(P,d);if(!legal.length){smsg(P.name+' rolled '+d+' · no move');await sl(800);if(SN.id==id){if(d==6&&SN.six<3)sTurn();else{SN.t=(SN.t+1)%4;SN.six=0;sTurn()}}return}
+ if(P.bot){await sl(350);return sMovePawn(i,sPickBestAI(P,d,legal),id)}
+ SN.ph='move';SN.legal=legal;smsg('You rolled '+d+'! Tap any glowing 3D pawn to move.');sPos();
+}
+function sTapPawn(pi,idx){if(SN.on&&SN.ph==='move'&&pi===SN.t&&SN.legal.includes(idx))sMovePawn(pi,idx,SN.id)}
+async function sMovePawn(pi,idx,id){
+ SN.ph='busy';SN.legal=[];const P=SN.pl[pi],d=SN.d;let again=0;
+ if(P.p[idx]===0){P.p[idx]=1;beep(520);sPos(pi,idx);again=1;smsg(P.name+' deployed Pawn #'+(idx+1)+'!');await sl(550)}
+ else{
+  const target=P.p[idx]+d;while(P.p[idx]<target){P.p[idx]++;sPos(pi,idx);beep(400+P.p[idx]*3,.04);await sl(145);if(SN.id!=id)return}
+  const jump=SL[target]||SS[target];if(jump){smsg(SL[target]?'🪜 Ladder to '+jump+'!':'🐍 Snake to '+jump);beep(SL[target]?800:150,.25);await sl(480);P.p[idx]=jump;sPos(pi,idx);await sl(420)}
+  const landed=P.p[idx];if(landed===100)again=1;
+  else if(!SF.includes(landed)&&landed>1){SN.pl.forEach((Q,qi)=>{if(qi!==pi)Q.p.forEach((opPos,opIdx)=>{if(opPos===landed){Q.p[opIdx]=0;again=1;beep(190,.2)}})})}
+  if(d===6)again=1;sPos();await sl(400);
+ }
+ if(SN.id!=id)return;sUI();if(P.p.every(x=>x===100))return sEnd(P);
+ if(again&&SN.six<3)sTurn();else{SN.t=(SN.t+1)%4;SN.six=0;sTurn()}
+}
+function sEnd(P){SN.on=0;if(!P.bot){earnGold(SN.prize,'Snake Ludo');toast('🎉 You brought all 4 pawns to 100! +₹'+SN.prize)}else toast(P.name+' finished first.');sQuit()}
+function sQuit(){SN.on=0;SN.id++;$('sGame').classList.add('hidden');$('sLobby').classList.remove('hidden');refresh()}
+function sChip(i){if(i==0&&SN.t==0&&SN.ph=='roll')sRoll()}
+function sAuto(){SN.auto=!SN.auto;$('sauto').textContent='Enemy dice: '+(SN.auto?'Auto':'Tap');if(SN.auto&&SN.on&&SN.ph=='roll'&&SN.pl[SN.t].bot)sRoll()}
+
+/* =========================================================================
+   6. BOOTSTRAP & UNIFIED SYNC
+   ========================================================================= */
+function syncAllUi(){
+ updateBadges();
+ refresh();
+ renderHomeStories();
+ renderHomeFeed();
+}
+
+mountRoyalLogos();
+applyAppTheme(appTheme);
+applyCustomColors();
+buildSnake();
+renderStories();
+renderReels();
+renderChatList();
+renderChatThemeOptions('profileChatThemeGrid','global');
+renderHomeStories();
+renderHomeFeed();
+updateBadges();
+refresh();
+
+if(user){
+ showScreen('screen-home');
+}else{
+ showScreen('screen-login');
+}
+</script>
+</body>
+</html>
